@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الپر کافی | فروشگاه قهوه ترکیه</title>
+<meta name="description" content="فروشگاه آنلاین قهوه؛ ارسال انواع قهوه اصل ترکیه به ایران">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2296%22%20fill%3D%22%231b1109%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2289%22%20fill%3D%22none%22%20stroke%3D%22%23c0692b%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2280%22%20fill%3D%22none%22%20stroke%3D%22%23e08a45%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%222%205%22%20stroke-linecap%3D%22round%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e08a45%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M76%2060c-10-10%2010-16%200-28%22/%3E%3Cpath%20d%3D%22M100%2054c-10-10%2010-16%200-28%22/%3E%3Cpath%20d%3D%22M124%2060c-10-10%2010-16%200-28%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28-24%20100%20118%29%22%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%22118%22%20rx%3D%2235%22%20ry%3D%2251%22%20fill%3D%22%23f4ead8%22/%3E%3Cpath%20d%3D%22M100%2068C77%2098%20123%20136%20100%20168%22%20fill%3D%22none%22%20stroke%3D%22%231b1109%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Playfair+Display:wght@700;900&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--esp:#1b1109;--roast:#3a2214;--cream:#f4ead8;--paper:#fbf6ec;--cu:#c0692b;--cu2:#e08a45;--mut:#7a6552;--line:#e3d5bd}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--paper);color:var(--esp);line-height:1.8;padding-top:env(safe-area-inset-top,0px)}
+h1,h2,h3{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;margin:0}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:var(--esp);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.1rem}
+.logo{display:flex;align-items:center;gap:.55rem;font-family:Lalezar;font-size:1.7rem;color:var(--cu2);letter-spacing:.5px}.logo svg{width:44px;height:44px;flex-shrink:0}
+.cart-btn{background:var(--cu);color:#fff;border:0;border-radius:99px;padding:.45rem 1rem;font:inherit;font-weight:600;cursor:pointer}
+.hero{background:radial-gradient(circle at 20% 20%,#5a3520,var(--esp) 65%);color:var(--cream);padding:3rem 1.2rem 3.5rem;overflow:hidden}
+.hero-in{max-width:1000px;margin:auto;display:flex;align-items:center;gap:2rem;flex-wrap:wrap-reverse;justify-content:center}
+.hero-t{flex:1 1 320px}
+.hero h1{font-size:clamp(2.4rem,8vw,4.2rem);line-height:1.25;color:var(--cream)}
+.hero h1 em{font-style:normal;color:var(--cu2)}
+.hero p{color:#d8c6a8;max-width:46ch;margin:.8rem 0 1.4rem}
+.btn{display:inline-block;background:var(--cu);color:#fff;border:0;border-radius:10px;padding:.7rem 1.4rem;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #8a6a4f;color:var(--cream);margin-inline-start:.5rem}
+.cup{width:min(250px,60vw)}
+.steam path{stroke:#d8c6a8;stroke-width:3;fill:none;stroke-linecap:round;opacity:0;animation:st 3s infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes st{0%{opacity:0;transform:translateY(8px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-14px)}}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;max-width:1000px;margin:1.4rem auto 0;padding:0 1rem;position:relative}
+.perk{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;font-size:.92rem;text-align:center;box-shadow:0 6px 18px rgba(27,17,9,.12)}
+main{max-width:1100px;margin:auto;padding:2.2rem 1rem}
+h2{font-size:2rem;margin-bottom:.8rem}
+.cats{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.cat{background:transparent;border:1px solid var(--line);color:var(--esp);padding:.4rem .95rem;border-radius:99px;font:inherit;cursor:pointer}
+.cat.on{background:var(--esp);color:var(--cream);border-color:var(--esp)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:170px;display:grid;place-items:center}
+.card-b{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.tag{font-size:.75rem;color:var(--cu);font-weight:600}
+.card h3{font-size:1.3rem}
+.card p{margin:0;color:var(--mut);font-size:.86rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;gap:.5rem}
+.price{font-weight:800}.price small{font-weight:400;color:var(--mut)}
+.add{background:var(--esp);color:var(--cream);border:0;border-radius:8px;padding:.45rem .9rem;font:inherit;cursor:pointer}
+.about{background:var(--roast);color:var(--cream);padding:2.4rem 1.2rem;text-align:center}
+.about p{max-width:60ch;margin:.6rem auto 0;color:#dcc9ac}
+footer{background:var(--esp);color:#bda98c;text-align:center;padding:1.4rem 1rem calc(1.4rem + env(safe-area-inset-bottom,0px));font-size:.9rem}
+.drawer{position:fixed;inset:0 auto 0 0;width:min(400px,100%);background:var(--paper);z-index:50;transform:translateX(-105%);transition:.3s;display:flex;flex-direction:column;box-shadow:6px 0 30px rgba(0,0,0,.3);padding-top:env(safe-area-inset-top,0px)}
+.drawer.open{transform:none}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}.shade.open{display:block}
+.d-h{display:flex;justify-content:space-between;align-items:center;padding:1rem;border-bottom:1px solid var(--line)}
+.d-b{flex:1;overflow:auto;padding:1rem}
+.d-f{padding:1rem calc(1rem + env(safe-area-inset-right,0px)) calc(1rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.it{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.5rem 0;border-bottom:1px dashed var(--line)}
+.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1rem;cursor:pointer}
+.q span{display:inline-block;min-width:1.6rem;text-align:center}
+.d-f input{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:.45rem;background:#fff}
+.d-f .btn{width:100%;background:#1f9d55}
+.x{background:none;border:0;font-size:1.3rem;cursor:pointer;color:inherit}
+.lt{display:flex;flex-direction:column;line-height:1.05}.lt b{font-weight:400;font-size:1.55rem}.lt i{font-style:normal;font-family:"Playfair Display",serif;font-weight:700;font-size:.62rem;letter-spacing:.38em;color:var(--cream);opacity:.85;margin-top:.15rem}
+.en-s{font-family:"Playfair Display",serif;font-weight:700;font-size:.8rem;letter-spacing:.3em;color:var(--cu);margin-inline-start:.6rem;vertical-align:middle}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;padding:3.2rem 1.2rem 4rem;background:radial-gradient(ellipse at 75% 30%,#6b3d22 0%,#2a170c 45%,#120a05 80%)}
+.hero-in{position:relative;z-index:2;width:100%}
+.kick{font-family:"Playfair Display",serif;letter-spacing:.3em;font-size:.72rem;color:var(--cu2);margin-bottom:.6rem;direction:ltr;text-align:right}
+.hero h1.en{font-family:"Playfair Display",serif;font-weight:900;direction:ltr;text-align:right;font-size:clamp(3.2rem,15vw,7rem);letter-spacing:.06em;line-height:.95;background:linear-gradient(180deg,#fbf6ec 20%,#e08a45 85%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 24px rgba(224,138,69,.35))}
+.hero .fa{font-family:Lalezar;font-size:clamp(1.8rem,7vw,3rem);color:var(--cu2);margin:.3rem 0 .4rem}
+.wisps{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.wisps i{position:absolute;bottom:-60px;width:140px;height:320px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,240,220,.5),transparent 70%);filter:blur(22px);opacity:0;animation:wisp 9s infinite ease-in-out}
+.wisps i:nth-child(1){left:6%;animation-delay:0s}.wisps i:nth-child(2){left:24%;animation-delay:2s;width:180px}.wisps i:nth-child(3){left:42%;animation-delay:4s}.wisps i:nth-child(4){left:60%;animation-delay:1s;width:200px}.wisps i:nth-child(5){left:78%;animation-delay:3.2s}.wisps i:nth-child(6){left:92%;animation-delay:5.5s}
+@keyframes wisp{0%{transform:translate(0,0) scaleX(.7);opacity:0}25%{opacity:.4}60%{transform:translate(30px,-280px) scaleX(1.2);opacity:.22}100%{transform:translate(-25px,-560px) scaleX(1.7);opacity:0}}
+.beans{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.bean{position:absolute;top:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#8a5230,#3a2010);box-shadow:inset -2px -3px 5px rgba(0,0,0,.5);animation:fall linear infinite}
+.bean::after{content:"";position:absolute;left:50%;top:10%;bottom:10%;width:2px;margin-left:-1px;border-radius:2px;background:#1b1109;transform:rotate(14deg)}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.cup{filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.steam path{stroke-width:4}
+.ticker{background:var(--cu);color:#1b1109;overflow:hidden;white-space:nowrap;direction:ltr;font-family:"Playfair Display",serif;font-weight:700;letter-spacing:.2em;font-size:.85rem;padding:.55rem 0}
+.tk{display:inline-block;animation:tk 28s linear infinite}.tk span{padding-inline-end:.4rem}
+@keyframes tk{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+.card{transition:transform .35s,box-shadow .35s}.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(58,34,20,.22)}
+.pic{background-image:radial-gradient(circle at 50% 120%,rgba(224,138,69,.35),transparent 60%)}
+.btn{transition:transform .2s,box-shadow .2s;box-shadow:0 8px 22px rgba(192,105,43,.4)}.btn:hover{transform:translateY(-2px)}
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#4a2a17,#120a05 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;transition:opacity .9s,visibility .9s;cursor:pointer}
+#splash.gone{opacity:0;visibility:hidden}
+#splash .cup{width:170px;animation:none}
+.sp-n{font-family:"Playfair Display",serif;font-weight:900;letter-spacing:.35em;color:var(--cream);font-size:1.6rem;direction:ltr;animation:fin 1.2s both}
+.sp-f{color:#d8c6a8;font-size:.95rem;animation:fin 1.6s .3s both}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin-bottom:1.8rem}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem .6rem;text-align:center;transition:transform .3s,box-shadow .3s,border-color .3s;display:block}
+.tile:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(58,34,20,.2);border-color:var(--cu)}
+.tile .ic{font-size:2.5rem;height:66px;display:grid;place-items:center}.tile img{width:66px;height:66px;object-fit:contain;border-radius:10px}
+.tile b{display:block;font-family:Lalezar;font-weight:400;font-size:1.2rem}.tile small{color:var(--mut)}
+.crumb{font-size:.88rem;color:var(--mut);margin-bottom:.8rem}.crumb a{color:var(--cu);font-weight:600}
+.pic{overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+.det{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.big-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.thumbs{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap}.thumbs img{width:62px;height:62px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.old{text-decoration:line-through;color:var(--mut);font-size:.85rem;font-weight:400}
+.adm-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.savebar{position:sticky;top:58px;z-index:15;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;margin-bottom:.8rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.ad-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem .9rem;margin-bottom:.5rem}.ad-item summary{cursor:pointer;padding:.4rem 0}
+.ad-item label{display:block;font-size:.82rem;color:var(--mut);margin-top:.55rem}
+.ad-item input:not([type=checkbox]),.ad-item select,.ad-item textarea{width:100%;padding:.5rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.ad-img{position:relative;display:inline-block;margin:.3rem .3rem 0 0}.ad-img img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.ad-img button{position:absolute;top:2px;left:2px;background:#b03a2e;color:#fff;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.note-b{background:#fff3d6;border-inline-start:4px solid var(--cu);padding:.6rem .9rem;border-radius:8px;font-size:.88rem;margin-bottom:.8rem}
+</style>
+</head>
+<body>
+<div id="splash"><div class="sp-c"></div><div class="sp-n">ALPER COFFEE</div><div class="sp-f">در حال دم‌کردن قهوه… نفس عمیق بکشید ☕</div></div>
+<header>
+  <a class="logo" href="#"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#1b1109"/><circle cx="100" cy="100" r="89" fill="none" stroke="#c0692b" stroke-width="4"/><circle cx="100" cy="100" r="80" fill="none" stroke="#e08a45" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><g fill="none" stroke="#e08a45" stroke-width="5" stroke-linecap="round"><path d="M76 60c-10-10 10-16 0-28"/><path d="M100 54c-10-10 10-16 0-28"/><path d="M124 60c-10-10 10-16 0-28"/></g><g transform="rotate(-24 100 118)"><ellipse cx="100" cy="118" rx="35" ry="51" fill="#f4ead8"/><path d="M100 68C77 98 123 136 100 168" fill="none" stroke="#1b1109" stroke-width="8" stroke-linecap="round"/></g></svg><span class="lt"><b>الپر کافی</b><i>ALPER COFFEE</i></span></a>
+  <button class="cart-btn" id="cartBtn">🛒 سبد خرید (<span id="cnt">۰</span>)</button>
+</header>
+
+<div id="homeTop">
+<section class="hero">
+  <div class="wisps"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="beans" id="beans"></div>
+  <div class="hero-in">
+    <div class="hero-t">
+      <div class="kick">TURKISH COFFEE · ISTANBUL ⟶ IRAN</div>
+      <h1 class="en">ALPER<br>COFFEE</h1>
+      <div class="fa">الپر کافی</div>
+      <p>نفس عمیق بکشید… بوی قهوه تازه‌برشته‌ی ترکیه از همین‌جا می‌آید. قهوه ترک، اسپرسو و دانه‌های منتخب، مستقیم از ترکیه تا درِ خانه‌ی شما.</p>
+      <a class="btn" href="#shop">☕ ورود به فروشگاه</a><a class="btn ghost" href="#about">درباره ما</a>
+    </div>
+    <svg class="cup" viewBox="0 0 200 200" aria-hidden="true">
+    <g class="steam"><path d="M75 60c-12-14 12-22 0-36"/><path d="M100 60c-12-14 12-22 0-36"/><path d="M125 60c-12-14 12-22 0-36"/></g>
+    <path d="M45 80h110v45c0 28-22 48-55 48s-55-20-55-48z" fill="#c0692b"/>
+    <path d="M155 92h12c12 0 12 28 0 28h-14" fill="none" stroke="#c0692b" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="100" cy="80" rx="55" ry="9" fill="#3a2214"/><ellipse cx="100" cy="188" rx="70" ry="6" fill="#00000040"/>
+  </svg>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div class="tk"><span>ESPRESSO ✦ قهوه ترک ✦ FILTER COFFEE ✦ دانه تازه‌برشته ✦ TÜRK KAHVESİ ✦ هل و عطر ✦ ARABICA ✦ ارسال به ایران ✦ </span><span>ESPRESSO ✦ قهوه ترک ✦ FILTER COFFEE ✦ دانه تازه‌برشته ✦ TÜRK KAHVESİ ✦ هل و عطر ✦ ARABICA ✦ ارسال به ایران ✦ </span></div></div>
+
+<div class="perks">
+  <div class="perk">☕ قهوه اصل و تازه</div>
+  <div class="perk">✈️ ارسال از ترکیه به ایران</div>
+  <div class="perk">💬 ثبت سفارش در واتساپ</div>
+</div>
+
+</div>
+<main id="view"></main>
+
+<section class="about" id="about">
+  <h2>درباره الپر کافی</h2>
+  <p>الپر کافی قهوه‌های منتخب ترکیه را برای دوستداران قهوه در ایران می‌فرستد. متن این بخش را با داستان و تجربه خودتان عوض کنید.</p>
+</section>
+
+<footer><div class="en-s" style="font-size:1.1rem;letter-spacing:.3em;color:var(--cu2)">ALPER COFFEE</div>© الپر کافی | ارتباط در واتساپ: <a id="waLink" href="#" style="color:var(--cu2)">ارسال پیام</a> · <a href="#admin" style="color:#7a6552;font-size:.8rem">ورود مدیر</a></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="سبد خرید">
+  <div class="d-h"><h3>سبد خرید</h3><button class="x" id="closeCart">✕</button></div>
+  <div class="d-b" id="cartBody"></div>
+  <div class="d-f">
+    <div style="display:flex;justify-content:space-between;margin-bottom:.6rem"><b>جمع کل</b><b id="total">۰</b></div>
+    <input id="cName" placeholder="نام و نام خانوادگی">
+    <input id="cPhone" placeholder="شماره تماس" inputmode="tel">
+    <input id="cCity" placeholder="شهر و آدرس تحویل در ایران">
+    <button class="btn" id="order">ثبت سفارش در واتساپ</button>
+  </div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ====== تنظیمات اتصال Supabase (بعد از ساخت پروژه پر کنید؛ خالی = حالت آزمایشی محلی) ====== */
+const CFG = { URL: "", KEY: "" };
+const IMG_BUCKET = "images", ROW = "shop_data";
+/* =========================================================================================== */
+const $ = id => document.getElementById(id);
+const fa = n => Number(n || 0).toLocaleString("fa-IR");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const br = s => esc(s).replace(/\n/g, "<br>");
+const uid = () => Math.random().toString(36).slice(2, 9);
+let sb = null, DATA = null, ADMIN = false, DIRTY = false, ATAB = "products", ACAT = "", cart = [];
+const OPEN = new Set();
+try { cart = JSON.parse(localStorage.getItem("alper_cart") || "[]"); } catch (e) { cart = []; }
+const saveCart = () => { try { localStorage.setItem("alper_cart", JSON.stringify(cart)); } catch (e) {} };
+
+function defaults() {
+  const C = (id, name, icon) => ({ id, name, icon, img: "" });
+  const B = (id, cat, name) => ({ id, cat, name, img: "" });
+  const P = (cat, brand, name, price, w, c, desc) => ({ id: uid(), cat, brand, name, price, oldPrice: 0, w, desc, feats: "", imgs: [], stock: true, hot: false, c });
+  return {
+    settings: { whatsapp: "905000000000", unit: "تومان" },
+    categories: [C("coffee", "قهوه", "☕"), C("choc", "شکلات", "🍫"), C("mug", "ماگ و لیوان", "🥤"), C("flask", "فلاسک", "🧉"), C("perfume", "عطر و ادکلن", "🌸"), C("tools", "لوازم قهوه", "🫖")],
+    brands: [B("starbucks", "coffee", "Starbucks"), B("kd", "coffee", "Kahve Dünyası"), B("me", "coffee", "Mehmet Efendi"), B("nescafe", "coffee", "Nescafé"), B("kdc", "choc", "Kahve Dünyası"), B("ulker", "choc", "Ülker"), B("sbm", "mug", "Starbucks"), B("stanley", "flask", "Stanley")],
+    products: [
+      P("coffee", "me", "قهوه ترک سنتی", 450000, "۲۵۰ گرم", "#7a4a2b", "آسیاب بسیار ریز، مناسب قهوه‌جوش و فنجان ترک."),
+      P("coffee", "starbucks", "دانه قهوه اسپرسو رست", 1250000, "۴۵۰ گرم", "#2c1a10", "رست تیره با طعم شکلاتی و کرمای غلیظ."),
+      P("coffee", "nescafe", "قهوه فوری کلاسیک", 360000, "۲۰۰ گرم", "#6e2c00", "حل‌شدن سریع و طعم پررنگ."),
+      P("choc", "kdc", "شکلات تلخ ترک", 520000, "۲۰۰ گرم", "#4a2a17", "شکلات تلخ با کیفیت بالا."),
+      P("mug", "sbm", "ماگ سرامیکی استارباکس", 980000, "۳۵۵ میل", "#1f6f4a", "ماگ سرامیکی طرح‌دار."),
+      P("flask", "stanley", "فلاسک استنلی", 3200000, "۱ لیتر", "#2f5d50", "فلاسک ضدزنگ، نگهدارنده گرما و سرما.")
+    ]
+  };
+}
+const catById = id => DATA.categories.find(c => c.id === id);
+const brandById = id => DATA.brands.find(b => b.id === id);
+const prodById = id => DATA.products.find(p => p.id === id);
+const money = n => fa(n) + " " + esc(DATA.settings.unit || "تومان");
+
+async function load() {
+  DATA = defaults();
+  if (sb) {
+    try {
+      const { data } = await sb.from("settings").select("value").eq("key", ROW).maybeSingle();
+      if (data && data.value && data.value.categories) DATA = data.value;
+    } catch (e) { console.warn("load failed", e); }
+  } else {
+    try { const l = JSON.parse(localStorage.getItem("alper_shop") || "null"); if (l && l.categories) DATA = l; } catch (e) {}
+  }
+  DATA.settings = Object.assign({ whatsapp: "905000000000", unit: "تومان" }, DATA.settings || {});
+  ["categories", "brands", "products"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = []; });
+  $("waLink").href = "https://wa.me/" + DATA.settings.whatsapp;
+}
+
+/* ---------- نمایش ---------- */
+function bag(c) {
+  return `<svg width="110" height="130" viewBox="0 0 120 140"><path d="M20 28h80l8 100H12z" fill="${c}"/><path d="M20 28h80l-6-18H26z" fill="${c}" opacity=".75"/><rect x="30" y="58" width="60" height="44" rx="6" fill="#f4ead8" opacity=".92"/><text x="60" y="86" font-family="Lalezar,Tahoma" font-size="17" text-anchor="middle" fill="#1b1109">الپر</text></svg>`;
+}
+const pic = p => (p.imgs && p.imgs[0]) ? `<img src="${esc(p.imgs[0])}" alt="${esc(p.name)}" loading="lazy">` : bag(p.c || "#7a4a2b");
+function pCard(p) {
+  const b = brandById(p.brand), c = catById(p.cat);
+  return `<div class="card rv"><a href="#p/${p.id}" class="pic">${pic(p)}</a>
+    <div class="card-b"><span class="tag">${esc(b ? b.name : (c ? c.name : ""))}${p.w ? " · " + esc(p.w) : ""}</span>
+    <a href="#p/${p.id}"><h3>${esc(p.name)}</h3></a>
+    <div class="row"><div class="price">${p.oldPrice > p.price ? `<span class="old">${fa(p.oldPrice)}</span><br>` : ""}${money(p.price)}</div>
+    ${p.stock ? `<button class="add" data-add="${p.id}">افزودن</button>` : `<span class="tag">ناموجود</span>`}</div></div></div>`;
+}
+const grid = list => list.length ? `<div class="grid">${list.map(pCard).join("")}</div>` : `<p>هنوز محصولی در این بخش نیست.</p>`;
+function homePage() {
+  const hot = DATA.products.filter(p => p.hot).slice(0, 12);
+  const list = hot.length ? hot : DATA.products.slice(-8).reverse();
+  return `<h2>دسته‌بندی‌ها <small class="en-s">CATEGORIES</small></h2>
+    <div class="tiles">${DATA.categories.map(c => `<a class="tile rv" href="#cat/${c.id}">
+      <div class="ic">${c.img ? `<img src="${esc(c.img)}" alt="">` : esc(c.icon || "☕")}</div><b>${esc(c.name)}</b>
+      <small>${fa(DATA.products.filter(p => p.cat === c.id).length)} محصول</small></a>`).join("")}</div>
+    <h2>${hot.length ? "پیشنهادهای ویژه" : "جدیدترین محصولات"}</h2>${grid(list)}`;
+}
+function catPage(id) {
+  const c = catById(id);
+  if (!c) return `<p>این دسته پیدا نشد. <a href="#home" style="color:var(--cu)">بازگشت</a></p>`;
+  const bs = DATA.brands.filter(b => b.cat === id);
+  return `<div class="crumb"><a href="#home">خانه</a> / ${esc(c.name)}</div><h2>${esc(c.icon || "")} ${esc(c.name)}</h2>
+    ${bs.length ? `<h3 style="margin:.4rem 0 .6rem">برندها</h3><div class="tiles">${bs.map(b => `<a class="tile rv" href="#brand/${b.id}">
+      <div class="ic">${b.img ? `<img src="${esc(b.img)}" alt="">` : "🏷️"}</div><b style="font-family:'Playfair Display',serif;font-size:1.05rem">${esc(b.name)}</b>
+      <small>${fa(DATA.products.filter(p => p.brand === b.id).length)} محصول</small></a>`).join("")}</div>` : ""}
+    <h3 style="margin:.4rem 0 .6rem">همه محصولات ${esc(c.name)}</h3>${grid(DATA.products.filter(p => p.cat === id))}`;
+}
+function brandPage(id) {
+  const b = brandById(id);
+  if (!b) return `<p>برند پیدا نشد.</p>`;
+  const c = catById(b.cat);
+  return `<div class="crumb"><a href="#home">خانه</a> / <a href="#cat/${b.cat}">${esc(c ? c.name : "")}</a> / ${esc(b.name)}</div>
+    <h2 style="font-family:'Playfair Display',serif">${esc(b.name)}</h2>${grid(DATA.products.filter(p => p.brand === id))}`;
+}
+function prodPage(id) {
+  const p = prodById(id);
+  if (!p) return `<p>محصول پیدا نشد.</p>`;
+  const b = brandById(p.brand), c = catById(p.cat), feats = (p.feats || "").split("\n").map(s => s.trim()).filter(Boolean);
+  return `<div class="crumb"><a href="#home">خانه</a> / <a href="#cat/${p.cat}">${esc(c ? c.name : "")}</a>${b ? ` / <a href="#brand/${b.id}">${esc(b.name)}</a>` : ""}</div>
+    <div class="det"><div>${(p.imgs && p.imgs[0]) ? `<img class="big-img" id="mainImg" src="${esc(p.imgs[0])}" alt="">` : `<div class="big-img">${bag(p.c || "#7a4a2b")}</div>`}
+      ${(p.imgs || []).length > 1 ? `<div class="thumbs">${p.imgs.map(u => `<img src="${esc(u)}" data-thumb alt="">`).join("")}</div>` : ""}</div>
+    <div><h2 style="margin-bottom:.2rem">${esc(p.name)}</h2>
+      <div class="tag">${esc(b ? b.name : "")}${p.w ? " · " + esc(p.w) : ""}</div>
+      <div class="price" style="font-size:1.5rem;margin:.6rem 0">${p.oldPrice > p.price ? `<span class="old">${fa(p.oldPrice)}</span> ` : ""}${money(p.price)}</div>
+      <p>${br(p.desc)}</p>${feats.length ? `<ul>${feats.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      ${p.stock ? `<button class="btn" data-add="${p.id}">🛒 افزودن به سبد</button>` : `<b>ناموجود</b>`}</div></div>`;
+}
+
+/* ---------- پنل مدیریت ---------- */
+const fld = (coll, id, f, label, v, extra = "") => `<label>${label}</label><input data-ent="${coll}" data-id="${id}" data-f="${f}" value="${esc(v)}" ${extra}>`;
+function imgBox(coll, id, f, url) {
+  return `${url ? `<div class="ad-img"><img src="${esc(url)}" alt=""><button type="button" data-act="delimg1" data-coll="${coll}" data-id="${id}" data-f="${f}">×</button></div>` : ""}
+    <label>${url ? "تغییر" : "افزودن"} عکس</label><input type="file" accept="image/*" data-up="${coll}|${id}|${f}">`;
+}
+function adminPage() {
+  if (sb && !ADMIN) return `<h2>ورود مدیر</h2><div class="ad-item"><label>ایمیل</label><input id="aEmail" type="email" dir="ltr"><label>رمز</label><input id="aPass" type="password" dir="ltr"><p id="aMsg" style="color:#c0392b"></p><button class="btn" data-act="login">ورود</button></div>`;
+  const tabs = [["products", "🛍️ محصولات"], ["categories", "🗂️ دسته‌ها"], ["brands", "🏷️ برندها"], ["settings", "⚙️ تنظیمات"]];
+  let body = "";
+  if (ATAB === "products") {
+    const list = DATA.products.filter(p => !ACAT || p.cat === ACAT);
+    body = `<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem"><button class="btn" data-act="newp">+ محصول جدید</button>
+      <select id="aCat" style="flex:1;min-width:140px;padding:.5rem;border:1px solid var(--line);border-radius:8px"><option value="">همه دسته‌ها</option>${DATA.categories.map(c => `<option value="${c.id}" ${ACAT === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div>
+      ${list.map(p => {
+        const bs = DATA.brands.filter(b => b.cat === p.cat);
+        return `<details class="ad-item" data-oid="${p.id}" ${OPEN.has(p.id) ? "open" : ""}><summary><b>${esc(p.name || "(بدون نام)")}</b> — ${fa(p.price)}</summary>
+        ${fld("products", p.id, "name", "نام محصول", p.name)}
+        <label>دسته</label><select data-ent="products" data-id="${p.id}" data-f="cat">${DATA.categories.map(c => `<option value="${c.id}" ${p.cat === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+        <label>برند</label><select data-ent="products" data-id="${p.id}" data-f="brand"><option value="">— بدون برند —</option>${bs.map(b => `<option value="${b.id}" ${p.brand === b.id ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select>
+        ${fld("products", p.id, "price", "قیمت", p.price, 'type="number" data-num="1" inputmode="numeric"')}
+        ${fld("products", p.id, "oldPrice", "قیمت قبل از تخفیف (اختیاری)", p.oldPrice || 0, 'type="number" data-num="1" inputmode="numeric"')}
+        ${fld("products", p.id, "w", "وزن / حجم / سایز", p.w)}
+        <label>توضیحات</label><textarea rows="4" data-ent="products" data-id="${p.id}" data-f="desc">${esc(p.desc)}</textarea>
+        <label>ویژگی‌ها (هر ویژگی در یک خط)</label><textarea rows="3" data-ent="products" data-id="${p.id}" data-f="feats">${esc(p.feats)}</textarea>
+        <label><input type="checkbox" data-ent="products" data-id="${p.id}" data-f="stock" ${p.stock ? "checked" : ""}> موجود است</label>
+        <label><input type="checkbox" data-ent="products" data-id="${p.id}" data-f="hot" ${p.hot ? "checked" : ""}> نمایش در پیشنهادهای ویژه صفحه اول</label>
+        <label>عکس‌ها</label><div>${(p.imgs || []).map((u, i) => `<div class="ad-img"><img src="${esc(u)}" alt=""><button type="button" data-act="delimg" data-id="${p.id}" data-i="${i}">×</button></div>`).join("")}</div>
+        <input type="file" accept="image/*" multiple data-up="products|${p.id}|imgs">
+        <div style="margin-top:.7rem;display:flex;gap:.4rem"><button class="add" data-act="dupp" data-id="${p.id}">کپی</button><button class="add" style="background:#b03a2e" data-act="delp" data-id="${p.id}">حذف محصول</button></div></details>`;
+      }).join("") || "<p>محصولی نیست.</p>"}`;
+  } else if (ATAB === "categories") {
+    body = `<button class="btn" data-act="newc" style="margin-bottom:.7rem">+ دسته جدید</button>` + DATA.categories.map(c => `<details class="ad-item" data-oid="${c.id}" ${OPEN.has(c.id) ? "open" : ""}><summary><b>${esc(c.icon || "")} ${esc(c.name)}</b></summary>
+      ${fld("categories", c.id, "name", "نام دسته", c.name)}${fld("categories", c.id, "icon", "آیکون (ایموجی)", c.icon || "")}${imgBox("categories", c.id, "img", c.img)}
+      <div style="margin-top:.6rem"><button class="add" style="background:#b03a2e" data-act="delc" data-id="${c.id}">حذف دسته</button></div></details>`).join("");
+  } else if (ATAB === "brands") {
+    body = `<button class="btn" data-act="newb" style="margin-bottom:.7rem">+ برند جدید</button>` + DATA.brands.map(b => `<details class="ad-item" data-oid="${b.id}" ${OPEN.has(b.id) ? "open" : ""}><summary><b>${esc(b.name)}</b> — ${esc((catById(b.cat) || {}).name || "")}</summary>
+      ${fld("brands", b.id, "name", "نام برند", b.name)}
+      <label>دسته</label><select data-ent="brands" data-id="${b.id}" data-f="cat">${DATA.categories.map(c => `<option value="${c.id}" ${b.cat === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+      ${imgBox("brands", b.id, "img", b.img)}
+      <div style="margin-top:.6rem"><button class="add" style="background:#b03a2e" data-act="delb" data-id="${b.id}">حذف برند</button></div></details>`).join("");
+  } else {
+    body = `<div class="ad-item"><label>شماره واتساپ (با کد کشور، بدون + و صفر)</label><input dir="ltr" data-set="whatsapp" value="${esc(DATA.settings.whatsapp)}">
+      <label>واحد پول</label><input data-set="unit" value="${esc(DATA.settings.unit)}">
+      <div style="margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap"><button class="add" data-act="export">دانلود پشتیبان (JSON)</button>
+      <label class="add" style="cursor:pointer;margin:0">بارگذاری پشتیبان<input type="file" accept=".json" data-import style="display:none"></label>
+      ${sb ? `<button class="add" data-act="logout">خروج</button>` : ""}</div></div>`;
+  }
+  return `<h2>پنل مدیریت</h2>
+    ${sb ? "" : `<div class="note-b">حالت آزمایشی: تغییرات فقط در همین مرورگر ذخیره می‌شود. برای انتشار برای همه، اتصال Supabase را تنظیم کنید.</div>`}
+    <div class="adm-tabs">${tabs.map(t => `<button class="cat ${ATAB === t[0] ? "on" : ""}" data-act="atab" data-t="${t[0]}">${t[1]}</button>`).join("")}</div>
+    <div class="savebar"><button class="btn" data-act="save">💾 ذخیره و انتشار</button><span id="aMsg">${DIRTY ? "تغییرات ذخیره‌نشده دارید" : ""}</span></div>${body}`;
+}
+function msg(t, bad) { const m = $("aMsg"); if (m) { m.textContent = t; m.style.color = bad ? "#c0392b" : "#1f9d55"; } }
+async function saveAll() {
+  try {
+    if (sb) { const { error } = await sb.from("settings").upsert({ key: ROW, value: DATA }, { onConflict: "key" }); if (error) throw error; }
+    else localStorage.setItem("alper_shop", JSON.stringify(DATA));
+    DIRTY = false; msg("✓ ذخیره و منتشر شد");
+  } catch (e) { msg("خطا در ذخیره: " + (e.message || e), 1); }
+}
+function resizeImg(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onerror = rej;
+    r.onload = () => {
+      const im = new Image();
+      im.onerror = rej;
+      im.onload = () => {
+        const s = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        c.toBlob(b => res(b), "image/jpeg", .82);
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+async function toUrl(file) {
+  const blob = await resizeImg(file);
+  if (sb) {
+    const path = "alper/" + uid() + uid() + ".jpg";
+    const { error } = await sb.storage.from(IMG_BUCKET).upload(path, blob, { contentType: "image/jpeg" });
+    if (error) throw error;
+    return sb.storage.from(IMG_BUCKET).getPublicUrl(path).data.publicUrl;
+  }
+  return await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });
+}
+
+/* ---------- سبد و مسیریابی ---------- */
+function renderCart() {
+  $("cnt").textContent = fa(cart.reduce((s, i) => s + i.q, 0));
+  let total = 0;
+  $("cartBody").innerHTML = cart.length ? cart.map(i => {
+    const p = prodById(i.id); if (!p) return "";
+    total += p.price * i.q;
+    return `<div class="it"><div><b>${esc(p.name)}</b><br><small>${money(p.price)}</small></div><div class="q"><button data-m="${p.id}">−</button><span>${fa(i.q)}</span><button data-p="${p.id}">+</button></div></div>`;
+  }).join("") : "<p>سبد خرید خالی است.</p>";
+  $("total").textContent = fa(total) + " " + (DATA.settings.unit || "");
+}
+function setQty(id, d) {
+  const it = cart.find(i => i.id === id);
+  if (it) { it.q += d; if (it.q <= 0) cart = cart.filter(i => i.id !== id); } else if (d > 0) cart.push({ id, q: 1 });
+  saveCart(); renderCart();
+}
+const openCart = o => { $("drawer").classList.toggle("open", o); $("shade").classList.toggle("open", o); };
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 }) : null;
+const watch = () => document.querySelectorAll(".rv:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+function render() {
+  if (!DATA) return;
+  const h = (location.hash || "#home").slice(1), parts = h.split("/"), r = parts[0], id = parts[1];
+  const home = !h || h === "home" || h === "shop" || h === "about";
+  $("homeTop").style.display = home ? "" : "none"; $("about").style.display = home ? "" : "none";
+  const v = $("view");
+  v.innerHTML = r === "cat" ? catPage(id) : r === "brand" ? brandPage(id) : r === "p" ? prodPage(id) : r === "admin" ? adminPage() : homePage();
+  renderCart(); watch();
+  if (h === "shop") $("view").scrollIntoView(); else if (h === "about") $("about").scrollIntoView(); else window.scrollTo(0, 0);
+}
+function rerenderAdmin() { const y = window.scrollY; $("view").innerHTML = adminPage(); window.scrollTo(0, y); }
+function touch() { DIRTY = true; msg("تغییرات ذخیره‌نشده دارید", 1); }
+
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button,a,img,[data-add]") || e.target, d = t.dataset || {};
+  if (d.c) return;
+  if (d.add) { setQty(d.add, 1); t.textContent = "✓ اضافه شد"; setTimeout(() => t.textContent = t.classList.contains("btn") ? "🛒 افزودن به سبد" : "افزودن", 900); return; }
+  if (d.p) return setQty(d.p, 1);
+  if (d.m) return setQty(d.m, -1);
+  if (d.thumb !== undefined && $("mainImg")) { $("mainImg").src = t.src; return; }
+  const a = d.act; if (!a) return;
+  if (a === "login") {
+    const { error } = await sb.auth.signInWithPassword({ email: $("aEmail").value.trim(), password: $("aPass").value });
+    if (error) { $("aMsg").textContent = "ورود ناموفق: " + error.message; return; }
+    ADMIN = true; render();
+  } else if (a === "logout") { await sb.auth.signOut(); ADMIN = false; render(); }
+  else if (a === "save") saveAll();
+  else if (a === "atab") { ATAB = d.t; rerenderAdmin(); }
+  else if (a === "newp") { const p = { id: uid(), cat: ACAT || (DATA.categories[0] || {}).id || "", brand: "", name: "محصول جدید", price: 0, oldPrice: 0, w: "", desc: "", feats: "", imgs: [], stock: true, hot: false, c: "#7a4a2b" }; DATA.products.unshift(p); OPEN.add(p.id); touch(); rerenderAdmin(); }
+  else if (a === "dupp") { const p = prodById(d.id), n = JSON.parse(JSON.stringify(p)); n.id = uid(); n.name += " (کپی)"; DATA.products.unshift(n); touch(); rerenderAdmin(); }
+  else if (a === "delp") { if (confirm("این محصول حذف شود؟")) { DATA.products = DATA.products.filter(p => p.id !== d.id); touch(); rerenderAdmin(); } }
+  else if (a === "newc") { const c = { id: uid(), name: "دسته جدید", icon: "☕", img: "" }; DATA.categories.push(c); OPEN.add(c.id); touch(); rerenderAdmin(); }
+  else if (a === "delc") { const n = DATA.products.filter(p => p.cat === d.id).length; if (confirm(`با حذف دسته، برندها و ${fa(n)} محصول آن هم حذف می‌شود. ادامه؟`)) { DATA.categories = DATA.categories.filter(c => c.id !== d.id); DATA.brands = DATA.brands.filter(b => b.cat !== d.id); DATA.products = DATA.products.filter(p => p.cat !== d.id); touch(); rerenderAdmin(); } }
+  else if (a === "newb") { const b = { id: uid(), cat: (DATA.categories[0] || {}).id || "", name: "برند جدید", img: "" }; DATA.brands.push(b); OPEN.add(b.id); touch(); rerenderAdmin(); }
+  else if (a === "delb") { if (confirm("این برند حذف شود؟ محصولات آن بدون برند می‌مانند.")) { DATA.brands = DATA.brands.filter(b => b.id !== d.id); DATA.products.forEach(p => { if (p.brand === d.id) p.brand = ""; }); touch(); rerenderAdmin(); } }
+  else if (a === "delimg") { prodById(d.id).imgs.splice(Number(d.i), 1); touch(); rerenderAdmin(); }
+  else if (a === "delimg1") { DATA[d.coll].find(x => x.id === d.id)[d.f] = ""; touch(); rerenderAdmin(); }
+  else if (a === "export") { const b = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" }), l = document.createElement("a"); l.href = URL.createObjectURL(b); l.download = "alper-backup.json"; l.click(); }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.ent) {
+    const o = DATA[t.dataset.ent].find(x => x.id === t.dataset.id); if (!o) return;
+    const f = t.dataset.f;
+    o[f] = t.type === "checkbox" ? t.checked : (t.dataset.num ? Number(t.value) || 0 : t.value);
+    if (t.dataset.ent === "products" && f === "cat") { o.brand = ""; rerenderAdmin(); }
+    touch();
+  } else if (t.dataset.set) { DATA.settings[t.dataset.set] = t.value; touch(); }
+});
+document.addEventListener("change", async e => {
+  const t = e.target;
+  if (t.id === "aCat") { ACAT = t.value; rerenderAdmin(); }
+  if (t.dataset.up && t.files.length) {
+    const [coll, id, f] = t.dataset.up.split("|"), o = DATA[coll].find(x => x.id === id);
+    msg("در حال آپلود عکس…");
+    try {
+      for (const file of t.files) { const u = await toUrl(file); if (f === "imgs") o.imgs.push(u); else o[f] = u; }
+      touch(); rerenderAdmin();
+    } catch (err) { msg("خطا در آپلود عکس: " + (err.message || err), 1); }
+  }
+  if (t.dataset.import !== undefined && t.files[0]) {
+    const r = new FileReader();
+    r.onload = () => { try { const j = JSON.parse(r.result); if (!j.categories || !j.products) throw 0; DATA = j; touch(); rerenderAdmin(); } catch (x) { alert("فایل پشتیبان معتبر نیست."); } };
+    r.readAsText(t.files[0]);
+  }
+});
+document.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.oid) { d.open ? OPEN.add(d.dataset.oid) : OPEN.delete(d.dataset.oid); } }, true);
+$("cartBtn").onclick = () => openCart(true);
+$("closeCart").onclick = $("shade").onclick = () => openCart(false);
+$("order").onclick = () => {
+  if (!cart.length) { alert("سبد خرید خالی است."); return; }
+  let total = 0;
+  const lines = cart.map(i => { const p = prodById(i.id); if (!p) return ""; const b = brandById(p.brand); total += p.price * i.q; return `• ${p.name}${b ? " (" + b.name + ")" : ""}${p.w ? " - " + p.w : ""} × ${fa(i.q)} = ${fa(p.price * i.q)} ${DATA.settings.unit}`; }).filter(Boolean);
+  const m = `سلام، سفارش از سایت الپر کافی:\n\n${lines.join("\n")}\n\nجمع کل: ${fa(total)} ${DATA.settings.unit}\n\nنام: ${$("cName").value || "—"}\nشماره تماس: ${$("cPhone").value || "—"}\nآدرس: ${$("cCity").value || "—"}`;
+  window.location.href = "https://api.whatsapp.com/send?phone=" + DATA.settings.whatsapp + "&text=" + encodeURIComponent(m);
+};
+window.addEventListener("hashchange", render);
+
+(async function boot() {
+  try { if (CFG.URL && CFG.KEY && window.supabase) sb = window.supabase.createClient(CFG.URL, CFG.KEY); } catch (e) { console.warn(e); }
+  if (sb) { try { const { data } = await sb.auth.getSession(); ADMIN = !!(data && data.session); } catch (e) {} } else { ADMIN = true; }
+  await load(); render();
+  const b = $("beans");
+  for (let i = 0; i < 16; i++) {
+    const e = document.createElement("span"), w = 12 + Math.random() * 16;
+    e.className = "bean";
+    e.style.cssText = `left:${Math.random() * 100}%;width:${w}px;height:${w * 1.4}px;animation-duration:${9 + Math.random() * 10}s;animation-delay:-${Math.random() * 16}s;opacity:${.5 + Math.random() * .5}`;
+    b.appendChild(e);
+  }
+  const sp = $("splash");
+  if (sessionStorage.getItem("alper_seen")) { sp.classList.add("gone"); return; }
+  sp.querySelector(".sp-c").innerHTML = document.querySelector(".hero .cup").outerHTML;
+  const close = () => { sp.classList.add("gone"); try { sessionStorage.setItem("alper_seen", "1"); } catch (e) {} };
+  sp.onclick = close; setTimeout(close, 2600);
+})();
+</script>
+</body>
+</html>
