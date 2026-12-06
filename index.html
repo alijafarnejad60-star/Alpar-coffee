@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الپر کافی | فروشگاه قهوه ترکیه</title>
 <meta name="description" content="فروشگاه آنلاین قهوه؛ ارسال انواع قهوه اصل ترکیه به ایران">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2296%22%20fill%3D%22%231b1109%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2289%22%20fill%3D%22none%22%20stroke%3D%22%23c0692b%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2280%22%20fill%3D%22none%22%20stroke%3D%22%23e08a45%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%222%205%22%20stroke-linecap%3D%22round%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e08a45%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M76%2060c-10-10%2010-16%200-28%22/%3E%3Cpath%20d%3D%22M100%2054c-10-10%2010-16%200-28%22/%3E%3Cpath%20d%3D%22M124%2060c-10-10%2010-16%200-28%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28-24%20100%20118%29%22%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%22118%22%20rx%3D%2235%22%20ry%3D%2251%22%20fill%3D%22%23f4ead8%22/%3E%3Cpath%20d%3D%22M100%2068C77%2098%20123%20136%20100%20168%22%20fill%3D%22none%22%20stroke%3D%22%231b1109%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2296%22%20fill%3D%22%231b1109%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2289%22%20fill%3D%22none%22%20stroke%3D%22%23c0692b%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2280%22%20fill%3D%22none%22%20stroke%3D%22%23e08a45%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%222%205%22%20stroke-linecap%3D%22round%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e08a45%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M76%2060c-10-10%2010-16%200-28%22/%3E%3Cpath%20d%3D%22M100%2054c-10-10%2010-16%200-28%22/%3E%3Cpath%3D%22M124%2060c-10-10%2010-16%200-28%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28-24%20100%20118%29%22%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%22118%22%20rx%3D%2235%22%20ry%3D%2251%22%20fill%3D%22%23f4ead8%22/%3E%3Cpath%20d%3D%22M100%2068C77%2098%20123%20136%20100%20168%22%20fill%3D%22none%22%20stroke%3D%22%231b1109%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Playfair+Display:wght@700;900&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -212,8 +212,7 @@ const IMG_BUCKET = "images", ROW = "shop_data";
 const $ = id => document.getElementById(id);
 const fa = n => Number(n || 0).toLocaleString("fa-IR");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const br = s => esc(s).replace(/
-/g, "<br>");
+const br = s => esc(s).replace(/\n/g, "<br>");
 const uid = () => Math.random().toString(36).slice(2, 9);
 let sb = null, DATA = null, ADMIN = false, DIRTY = false, ATAB = "products", ACAT = "", cart = [];
 const OPEN = new Set();
@@ -448,8 +447,7 @@ function prodPage(id) {
   const p = prodById(id);
   if (!p) return `<p>محصول پیدا نشد.</p>`;
   const b = brandById(p.brand), c = catById(p.cat), sub = subById(p.sub);
-  const feats = (p.feats || "").split("
-").map(s => s.trim()).filter(Boolean);
+  const feats = (p.feats || "").split("\n").map(s => s.trim()).filter(Boolean);
   return `<div class="crumb"><a href="#home">خانه</a> / <a href="#cat/${p.cat}">${esc(c ? c.name : "")}</a>${sub ? ` / <a href="#sub/${sub.id}">${esc(sub.name)}</a>` : ""}${b ? ` / <a href="#brand/${b.id}">${esc(b.name)}</a>` : ""}</div>
     <div class="det"><div>${(p.imgs && p.imgs[0]) ? `<img class="big-img" id="mainImg" src="${esc(p.imgs[0])}" alt="">` : `<div class="big-img">${bag(p.c || "#7a4a2b")}</div>`}
       ${(p.imgs || []).length > 1 ? `<div class="thumbs">${p.imgs.map(u => `<img src="${esc(u)}" data-thumb alt="">`).join("")}</div>` : ""}</div>
@@ -705,16 +703,7 @@ $("order").onclick = () => {
   if (!cart.length) { alert("سبد خرید خالی است."); return; }
   let total = 0;
   const lines = cart.map(i => { const p = prodById(i.id); if (!p) return ""; const b = brandById(p.brand); total += p.price * i.q; return `• ${p.name}${b ? " (" + b.name + ")" : ""}${p.w ? " - " + p.w : ""} × ${fa(i.q)} = ${fa(p.price * i.q)} ${DATA.settings.unit}`; }).filter(Boolean);
-  const m = `سلام، سفارش از سایت الپر کافی:
-
-${lines.join("
-")}
-
-جمع کل: ${fa(total)} ${DATA.settings.unit}
-
-نام: ${$("cName").value || "—"}
-شماره تماس: ${$("cPhone").value || "—"}
-آدرس: ${$("cCity").value || "—"}`;
+  const m = `سلام، سفارش از سایت الپر کافی:\n\n${lines.join("\n")}\n\nجمع کل: ${fa(total)} ${DATA.settings.unit}\n\nنام: ${$("cName").value || "—"}\nشماره تماس: ${$("cPhone").value || "—"}\nآدرس: ${$("cCity").value || "—"}`;
   window.location.href = "https://api.whatsapp.com/send?phone=" + DATA.settings.whatsapp + "&text=" + encodeURIComponent(m);
 };
 window.addEventListener("hashchange", render);
