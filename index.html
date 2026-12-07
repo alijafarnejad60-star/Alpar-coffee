@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>الپر کافی | فروشگاه قهوه ترکیه</title>
+<title>ALPAR COFFEE | الپر کافی — ارسال مستقیم قهوه از ترکیه به سراسر ایران</title>
 <meta name="description" content="فروشگاه آنلاین قهوه؛ ارسال انواع قهوه اصل ترکیه به ایران">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2296%22%20fill%3D%22%231b1109%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2289%22%20fill%3D%22none%22%20stroke%3D%22%23c0692b%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2280%22%20fill%3D%22none%22%20stroke%3D%22%23e08a45%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%222%205%22%20stroke-linecap%3D%22round%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e08a45%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M76%2060c-10-10%2010-16%200-28%22/%3E%3Cpath%20d%3D%22M100%2054c-10-10%2010-16%200-28%22/%3E%3Cpath%3D%22M124%2060c-10-10%2010-16%200-28%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%28-24%20100%20118%29%22%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%22118%22%20rx%3D%2235%22%20ry%3D%2251%22%20fill%3D%22%23f4ead8%22/%3E%3Cpath%20d%3D%22M100%2068C77%2098%20123%20136%20100%20168%22%20fill%3D%22none%22%20stroke%3D%22%231b1109%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,12 +143,65 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .side-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem;box-shadow:0 8px 22px rgba(27,17,9,.07);position:sticky;top:76px}
 .side-box h3{font-size:1.35rem;color:var(--roast);margin-bottom:.5rem;border-bottom:1px solid var(--line);padding-bottom:.4rem}
 .side-box p{margin:.4rem 0;font-size:.88rem;color:#5c4738}
+/* ===== v2 استایل‌ها ===== */
+.hd-r{display:flex;align-items:center;gap:.6rem}
+.menu-btn{background:transparent;border:1px solid rgba(224,138,69,.55);color:var(--cream);border-radius:11px;width:42px;height:42px;font-size:1.3rem;cursor:pointer}
+.logo .lt i{letter-spacing:.3em}
+.route{display:flex;align-items:center;gap:.55rem;margin:.6rem 0 .2rem;direction:rtl}
+.route .flag{width:46px;height:31px;border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.45);display:block;animation:flagWave 2.4s ease-in-out infinite;transform-origin:left center}
+.route .flag.ir{animation-delay:.9s}
+.rt-line{position:relative;flex:0 1 150px;min-width:80px;height:2px;background:repeating-linear-gradient(90deg,var(--cu2) 0 7px,transparent 7px 13px)}
+.rt-line i{position:absolute;top:-13px;right:0;font-style:normal;font-size:1.35rem;transform:scaleX(-1);animation:planeFly 3.6s ease-in-out infinite;color:var(--cream)}
+@keyframes flagWave{0%,100%{transform:perspective(200px) rotateY(0)}50%{transform:perspective(200px) rotateY(-14deg) skewY(2deg)}}
+@keyframes planeFly{0%{right:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{right:calc(100% - 20px);opacity:0}}
+.tagline{font-family:Lalezar,Vazirmatn,sans-serif;font-size:clamp(1.15rem,4.6vw,1.7rem);color:var(--cream);margin:.35rem 0 .2rem;line-height:1.6}
+.hot-ribbon-wrap .grid{display:flex;overflow-x:auto;gap:.9rem;scroll-snap-type:x mandatory;padding-bottom:.7rem;-webkit-overflow-scrolling:touch}
+.hot-ribbon-wrap .grid .card{flex:0 0 min(76vw,262px);scroll-snap-align:start}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0}
+.chips b{font-size:.88rem;color:var(--roast);margin-inline-end:.3rem}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:.35rem .9rem;font:inherit;cursor:pointer;transition:.2s}
+.chip.on,.chip:hover{background:var(--esp);color:var(--cream);border-color:var(--esp)}
+.muted-count{color:var(--mut);font-size:.85rem;margin:.3rem 0 .6rem}
+.it{align-items:center}.it .x{font-size:1rem}
+#menuDrawer{inset:0 0 0 auto;transform:translateX(105%);box-shadow:-6px 0 30px rgba(0,0,0,.3)}
+#menuDrawer.open{transform:none}
+#menuList a{display:block;padding:.7rem .4rem;border-bottom:1px solid var(--line);font-weight:600}
+#menuList a.sub{padding-inline-start:1.6rem;font-weight:400;color:var(--mut)}
+.co-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+.co-form{padding:1rem}.co-form label,.co-sum label{display:block;font-size:.82rem;color:var(--mut);margin-top:.55rem}
+.co-form input,.co-form textarea,.co-sum input,.ad-item input:not([type=checkbox]){width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+.co-sum{padding:1rem;position:sticky;top:76px}
+.sum-r{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.sum-r.tot{font-size:1.08rem;border:0;padding-top:.6rem}
+.code-row{display:flex;gap:.4rem}.code-row input{flex:1}
+.stars{color:#e0a010;letter-spacing:2px}
+.rv-box,.about-hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.2rem;margin:1.2rem 0}
+.rv-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.rv-avg{font-weight:800;color:#b8860b;font-size:1.2rem}
+.rv-row{display:flex;gap:.8rem;overflow-x:auto;padding:.5rem 0;scroll-snap-type:x mandatory}.rv-row.wrap{flex-wrap:wrap;overflow:visible}
+.rv-card{flex:0 0 min(78vw,270px);scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.9rem}
+.rv-row.wrap .rv-card{flex:1 1 250px}.rv-card p{margin:.3rem 0;font-size:.9rem}.rv-card small{color:var(--mut)}
+.star-pick button{background:none;border:0;font-size:1.9rem;color:#ccb;cursor:pointer}.star-pick button.on{color:#e0a010}
+.insta{display:flex;align-items:center;gap:.9rem;margin:1rem 0;padding:1rem 1.1rem;border-radius:18px;color:#fff;background:linear-gradient(135deg,#833ab4,#fd1d1d 55%,#fcb045);box-shadow:0 12px 28px rgba(131,58,180,.28)}
+.insta b{display:block;font-size:1.05rem}.insta small{display:block;opacity:.9}.insta span:not(.ig-ic){font-size:.82rem;opacity:.92}.insta i{margin-inline-start:auto;font-style:normal;background:rgba(255,255,255,.22);padding:.4rem .9rem;border-radius:99px;font-weight:700}
+.ig-ic{font-size:2rem}
+.req-cta{display:flex;align-items:center;gap:.8rem;margin:1rem 0;padding:.9rem 1.1rem;background:linear-gradient(135deg,var(--roast),#5a3520);color:var(--cream);border-radius:16px;flex-wrap:wrap}
+.req-cta span{font-size:1.8rem}.req-cta b{display:block}.req-cta small{color:#d8c6a8}.req-cta i{margin-inline-start:auto;font-style:normal;background:var(--cu);padding:.4rem .9rem;border-radius:99px;font-weight:700}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1rem;margin-bottom:.5rem}.faq-item summary{cursor:pointer;font-weight:700;padding:.65rem 0}.faq-item p{margin:.1rem 0 .8rem;color:var(--mut)}
+.ct{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.ct a{background:rgba(224,138,69,.14);border:1px solid rgba(224,138,69,.35);border-radius:99px;padding:.35rem .9rem;font-size:.9rem}
+footer .ct a{color:var(--cream)}.ft-l{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:.5rem 0;font-size:.85rem}
+#liveBox{position:fixed;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));inset-inline-start:.8rem;z-index:30;display:flex;align-items:center;gap:.55rem;padding:.5rem .85rem;border-radius:16px;background:rgba(27,17,9,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(224,138,69,.4);color:var(--cream);box-shadow:0 10px 26px rgba(0,0,0,.35);font-size:.64rem;line-height:1.3;max-width:58vw;padding:.4rem .7rem}
+#liveBox b{display:inline;font-size:.95rem;color:var(--cu2);font-variant-numeric:tabular-nums}
+#liveBox .dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 0 rgba(46,204,113,.7);animation:livePulse 1.6s infinite;flex-shrink:0}
+@keyframes livePulse{70%{box-shadow:0 0 0 10px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+.ad-item select{width:100%;padding:.5rem;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit}
+@media(max-width:560px){.route .flag{width:40px;height:27px}}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sp-c"></div><div class="sp-n">ALPER COFFEE</div><div class="sp-f">در حال دم‌کردن قهوه… نفس عمیق بکشید ☕</div></div>
+<div id="splash"><div class="sp-c"></div><div class="sp-n">ALPAR COFFEE</div><div class="sp-f">در حال دم‌کردن قهوه… نفس عمیق بکشید ☕</div></div>
 <header>
-  <a class="logo" href="#"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#1b1109"/><circle cx="100" cy="100" r="89" fill="none" stroke="#c0692b" stroke-width="4"/><circle cx="100" cy="100" r="80" fill="none" stroke="#e08a45" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><g fill="none" stroke="#e08a45" stroke-width="5" stroke-linecap="round"><path d="M76 60c-10-10 10-16 0-28"/><path d="M100 54c-10-10 10-16 0-28"/><path d="M124 60c-10-10 10-16 0-28"/></g><g transform="rotate(-24 100 118)"><ellipse cx="100" cy="118" rx="35" ry="51" fill="#f4ead8"/><path d="M100 68C77 98 123 136 100 168" fill="none" stroke="#1b1109" stroke-width="8" stroke-linecap="round"/></g></svg><span class="lt"><b>الپر کافی</b><i>ALPER COFFEE</i></span></a>
+  <div class="hd-r"><button class="menu-btn" id="menuBtn" aria-label="منو">☰</button><a class="logo" href="#"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#1b1109"/><circle cx="100" cy="100" r="89" fill="none" stroke="#c0692b" stroke-width="4"/><circle cx="100" cy="100" r="80" fill="none" stroke="#e08a45" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><g fill="none" stroke="#e08a45" stroke-width="5" stroke-linecap="round"><path d="M76 60c-10-10 10-16 0-28"/><path d="M100 54c-10-10 10-16 0-28"/><path d="M124 60c-10-10 10-16 0-28"/></g><g transform="rotate(-24 100 118)"><ellipse cx="100" cy="118" rx="35" ry="51" fill="#f4ead8"/><path d="M100 68C77 98 123 136 100 168" fill="none" stroke="#1b1109" stroke-width="8" stroke-linecap="round"/></g></svg><span class="lt"><b>الپر کافی</b><i>ALPAR COFFEE</i></span></a></div>
   <button class="cart-btn" id="cartBtn">🛒 سبد خرید (<span id="cnt">۰</span>)</button>
 </header>
 
@@ -159,9 +212,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   <div class="hero-in">
     <div class="hero-t">
       <div class="kick">TURKISH COFFEE · ISTANBUL ⟶ IRAN</div>
-      <h1 class="en">ALPER<br>COFFEE</h1>
+      <h1 class="en">ALPAR<br>COFFEE</h1>
       <div class="fa">الپر کافی</div>
-      <p>نفس عمیق بکشید… بوی قهوه تازه‌برشته‌ی ترکیه از همین‌جا می‌آید. قهوه ترک، اسپرسو و دانه‌های منتخب، مستقیم از ترکیه تا درِ خانه‌ی شما.</p>
+      <div class="route" aria-hidden="true"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" rx="3" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.6" cy="10" r="4" fill="#e30a17"/><path d="M17.5 10l4.3-1.4-2.6 3.6V7.8l2.6 3.6z" fill="#fff"/></svg><span class="rt-line"><i>✈</i></span><svg class="flag ir" viewBox="0 0 30 20"><rect width="30" height="20" rx="3" fill="#fff"/><path d="M0 3a3 3 0 013-3h24a3 3 0 013 3v4H0z" fill="#239f40"/><path d="M0 13h30v4a3 3 0 01-3 3H3a3 3 0 01-3-3z" fill="#da0000"/><circle cx="15" cy="10" r="2.2" fill="none" stroke="#da0000" stroke-width="1"/></svg></div>
+      <div class="tagline">ارسال مستقیم قهوه از ترکیه به سراسر ایران</div>
+      <p>قهوه ترک، دانه و آسیاب‌شده، ماچا، شکلات، ماگ و فلاسک و اکسسوری قهوه؛ ۱۰۰٪ اورجینال و مستقیم از ترکیه تا درِ خانه‌ی شما.</p>
       <a class="btn" href="#shop">🔥 فروش ویژه امروز</a><a class="btn ghost" href="#about">درباره ما</a>
     </div>
     <svg class="cup" viewBox="0 0 200 200" aria-hidden="true">
@@ -176,32 +231,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 
 <div class="perks">
   <div class="perk">☕ قهوه ۱۰۰٪ اورجینال</div>
-  <div class="perk">✈️ ارسال مستقیم به تهران و ایران</div>
+  <div class="perk">✈️ ارسال مستقیم به سراسر ایران</div>
   <div class="perk">🧾 ارائه فاکتور فروشگاه مبدأ</div>
 </div>
 </div>
 
 <main id="view"></main>
 
-<section class="about" id="about">
-  <h2 id="aboutTitle">درباره الپر کافی</h2>
-  <p id="aboutText">الپر کافی قهوه‌های منتخب ترکیه را برای دوستداران قهوه در ایران می‌فرستد. متن این بخش را با داستان و تجربه خودتان عوض کنید.</p>
-</section>
-
-<footer><div class="en-s" style="font-size:1.1rem;letter-spacing:.3em;color:var(--cu2)">ALPER COFFEE</div>© الپر کافی | ارتباط در واتساپ: <a id="waLink" href="#" style="color:var(--cu2)">ارسال پیام</a> · <a href="#admin" style="color:#7a6552;font-size:.8rem">ورود مدیر</a></footer>
+<footer><div class="en-s" style="font-size:1.1rem;letter-spacing:.3em;color:var(--cu2)">ALPAR COFFEE</div><div id="ftContact"></div><div>© الپر کافی · <a id="waLink" href="#" style="color:var(--cu2)">گفتگو در واتساپ</a></div></footer>
 
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="سبد خرید">
   <div class="d-h"><h3>سبد خرید</h3><button class="x" id="closeCart">✕</button></div>
   <div class="d-b" id="cartBody"></div>
-  <div class="d-f">
-    <div style="display:flex;justify-content:space-between;margin-bottom:.6rem"><b>جمع کل</b><b id="total">۰</b></div>
-    <input id="cName" placeholder="نام و نام خانوادگی">
-    <input id="cPhone" placeholder="شماره تماس" inputmode="tel">
-    <input id="cCity" placeholder="شهر و آدرس تحویل در ایران">
-    <button class="btn" id="order">ثبت سفارش در واتساپ</button>
-  </div>
+  <div class="d-f"><div style="display:flex;justify-content:space-between;margin-bottom:.6rem"><b>جمع کل</b><b id="total">۰</b></div><button class="btn" id="nextBtn" data-act="gocheckout" style="width:100%">مرحله بعد ←</button></div>
 </aside>
+<aside class="drawer" id="menuDrawer" aria-label="منو"><div class="d-h"><h3>منو و دسته‌بندی‌ها</h3><button class="x" id="closeMenu">✕</button></div><div class="d-b" id="menuList"></div></aside>
+<div id="liveBox" aria-live="off"><span class="dot"></span><div><small>تخمین مصرف قهوه در جهان امروز</small><div><b id="liveKg">۰</b> <small>کیلوگرم</small></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -219,75 +265,7 @@ const OPEN = new Set();
 try { cart = JSON.parse(localStorage.getItem("alper_cart") || "[]"); } catch (e) { cart = []; }
 const saveCart = () => { try { localStorage.setItem("alper_cart", JSON.stringify(cart)); } catch (e) {} };
 
-function defaultSettings() {
-  return {
-    whatsapp: "905000000000",
-    unit: "تومان",
-    flashTitle: "فروش ویژه امروز",
-    flashBadge: "تخفیف داغ روزانه · ظرفیت محدود",
-    coffeeInfoTitle: "درباره قهوه‌ها و ضمانت ۱۰۰٪ اورجینال",
-    coffeeInfoLead: "ما قهوه‌ها را ۱۰۰٪ اورجینال و مستقیم از استارباکس و برندهای معتبر تهیه می‌کنیم و بدون هیچ واسطه‌ای به تهران و سراسر ایران می‌فرستیم.",
-    guaranty1Title: "۱۰۰٪ اورجینال و مستقیم",
-    guaranty1Desc: "خرید مستقیم و اصیل از استارباکس بدون هیچ‌گونه واسطه یا دست‌به‌دست شدن.",
-    guaranty2Title: "ارسال مستقیم به تهران",
-    guaranty2Desc: "بسته‌بندی ایمن و ارسال مستقیم از مبدأ به تهران و شهرهای ایران.",
-    guaranty3Title: "ضمانت اصالت و فاکتور مبدأ",
-    guaranty3Desc: "همه قهوه‌ها ضمانت اورجینال بودن دارند و فاکتور خرید از فروشگاه مبدأ در اختیارتان قرار می‌گیرد.",
-    aboutTitle: "درباره الپر کافی",
-    aboutText: "الپر کافی قهوه‌های منتخب ترکیه را برای دوستداران قهوه در ایران می‌فرستد. متن این بخش را با داستان و تجربه خودتان عوض کنید."
-  };
-}
 
-function defaults() {
-  const C = (id, name, icon, hasSidebar = false, sidebarTitle = "", sidebarText = "") => ({ id, name, icon, img: "", hasSidebar, sidebarTitle, sidebarText });
-  const S = (id, cat, name, icon = "☕") => ({ id, cat, name, icon, img: "" });
-  const B = (id, cat, name) => ({ id, cat, name, img: "" });
-  const P = (cat, sub, brand, name, price, oldPrice, w, c, desc, hot = false) => ({ id: uid(), cat, sub, brand, name, price, oldPrice, w, desc, feats: "", imgs: [], stock: true, hot, c });
-
-  return {
-    settings: defaultSettings(),
-    categories: [
-      C("coffee", "قهوه", "☕", false),
-      C("choc", "شکلات", "🍫", true, "راهنمای بخش شکلات", "در بخش شکلات زیرمجموعه‌ها را انتخاب کنید؛ محصولات و پیشنهادهای شکلاتی به‌صورت منظم در دسترس شما هستند."),
-      C("mug", "ماگ و لیوان", "🥤", false),
-      C("flask", "فلاسک", "🧉", false),
-      C("perfume", "عطر و ادکلن", "🌸", false),
-      C("tools", "لوازم قهوه", "🫖", false)
-    ],
-    subcategories: [
-      S("capsule", "coffee", "قهوه‌های کپسولی", "🫧"),
-      S("brew", "coffee", "قهوه‌های دمی", "🫗"),
-      S("beans", "coffee", "دانه قهوه", "🫘"),
-      S("powder", "coffee", "پودر قهوه", "🥄"),
-      S("instant", "coffee", "قهوه فوری", "⚡"),
-      S("coffee-choc", "coffee", "شکلات قهوه", "🍫"),
-      S("choc-coffee", "choc", "شکلات قهوه", "☕"),
-      S("choc-dark", "choc", "شکلات تلخ و ویژه", "🍫")
-    ],
-    brands: [
-      B("starbucks", "coffee", "Starbucks"),
-      B("kd", "coffee", "Kahve Dünyası"),
-      B("me", "coffee", "Mehmet Efendi"),
-      B("nescafe", "coffee", "Nescafé"),
-      B("kdc", "choc", "Kahve Dünyası"),
-      B("ulker", "choc", "Ülker"),
-      B("sbm", "mug", "Starbucks"),
-      B("stanley", "flask", "Stanley")
-    ],
-    products: [
-      P("coffee", "beans", "starbucks", "دانه قهوه اسپرسو رست استارباکس", 950000, 1250000, "۴۵۰ گرم", "#2c1a10", "رست تیره با طعم شکلاتی و کرمای غلیظ؛ خرید مستقیم استارباکس.", true),
-      P("coffee", "powder", "me", "قهوه ترک سنتی مهمت افندی", 380000, 480000, "۲۵۰ گرم", "#7a4a2b", "آسیاب بسیار ریز، مناسب قهوه‌جوش و فنجان ترک.", true),
-      P("coffee", "capsule", "starbucks", "کپسول قهوه اسپرسو استارباکس", 640000, 790000, "۱۰ عددی", "#4a2a17", "سازگار با دستگاه‌های کپسولی با عطر و طعم اصیل.", false),
-      P("coffee", "brew", "starbucks", "قهوه دمی فیلتری استارباکس", 820000, 0, "۲۵۰ گرم", "#6b3d22", "مناسب فرنچ‌پرس، وی‌۶۰ و قهوه‌ساز دمی.", false),
-      P("coffee", "instant", "nescafe", "قهوه فوری کلاسیک", 360000, 0, "۲۰۰ گرم", "#6e2c00", "حل‌شدن سریع و طعم پررنگ.", false),
-      P("coffee", "coffee-choc", "kd", "شکلات قهوه ویژه", 520000, 0, "۲۰۰ گرم", "#3a2214", "ترکیب دلپذیر شکلات و قهوه.", false),
-      P("choc", "choc-coffee", "kd", "شکلات قهوه کاوه دونیاسی", 490000, 600000, "۲۲۰ گرم", "#4a2a17", "شکلات با مغز و طعم قهوه اصل.", false),
-      P("choc", "choc-dark", "ulker", "شکلات تلخ ترک اولکر", 410000, 0, "۱۸۰ گرم", "#2a170c", "شکلات تلخ با کیفیت بالا.", false),
-      P("mug", "", "sbm", "ماگ سرامیکی استارباکس", 980000, 0, "۳۵۵ میل", "#1f6f4a", "ماگ سرامیکی طرح‌دار.", false),
-      P("flask", "", "stanley", "فلاسک استنلی", 3200000, 0, "۱ لیتر", "#2f5d50", "فلاسک ضدزنگ، نگهدارنده گرما و سرما.", false)
-    ]
-  };
-}
 
 const catById = id => DATA.categories.find(c => c.id === id);
 const subById = id => DATA.subcategories.find(s => s.id === id);
@@ -304,27 +282,7 @@ function calcDiscount(p) {
   return 0;
 }
 
-function applySettingsToDom() {
-  const s = DATA.settings;
-  $("waLink").href = "https://wa.me/" + s.whatsapp;
-  if ($("aboutTitle")) $("aboutTitle").textContent = s.aboutTitle || "درباره الپر کافی";
-  if ($("aboutText")) $("aboutText").innerHTML = br(s.aboutText || "");
-}
 
-async function load() {
-  DATA = defaults();
-  if (sb) {
-    try {
-      const { data } = await sb.from("settings").select("value").eq("key", ROW).maybeSingle();
-      if (data && data.value && data.value.categories) DATA = data.value;
-    } catch (e) { console.warn("load failed", e); }
-  } else {
-    try { const l = JSON.parse(localStorage.getItem("alper_shop") || "null"); if (l && l.categories) DATA = l; } catch (e) {}
-  }
-  DATA.settings = Object.assign(defaultSettings(), DATA.settings || {});
-  ["categories", "subcategories", "brands", "products"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = defaults()[k] || []; });
-  applySettingsToDom();
-}
 
 /* ---------- نمایش ---------- */
 function bag(c) {
@@ -357,73 +315,7 @@ function pCard(p) {
 
 const grid = list => list.length ? `<div class="grid">${list.map(pCard).join("")}</div>` : `<p>هنوز محصولی در این بخش ثبت نشده است.</p>`;
 
-function homePage() {
-  const hot = DATA.products.filter(p => p.hot);
-  const s = DATA.settings;
 
-  const topButtons = `<div class="top-nav-cats">${DATA.categories.map(c =>
-    `<a class="top-cat-btn" href="#cat/${c.id}"><span>${esc(c.icon || "☕")}</span><span>${esc(c.name)}</span></a>`
-  ).join("")}</div>`;
-
-  const flashRibbon = `<section class="hot-ribbon-wrap rv" id="flashSection">
-    <div class="hot-ribbon-top">
-      <div class="hot-ribbon-title"><span>🔥</span><span>${esc(s.flashTitle || "فروش ویژه امروز")}</span></div>
-      <span class="hot-ribbon-pill">${esc(s.flashBadge || "تخفیف داغ روزانه")}</span>
-    </div>
-    ${hot.length ? `<div class="grid">${hot.map(pCard).join("")}</div>` : `<p style="margin:0;color:#ffe4e6">در حال حاضر محصولی در فروش ویژه قرار نگرفته است؛ از پنل مدیریت محصول دلخواه را انتخاب و قیمتش را تنظیم کنید.</p>`}
-  </section>`;
-
-  const guarantySection = `<section class="guaranty-box rv">
-    <h2>${esc(s.coffeeInfoTitle || "درباره قهوه‌ها و ضمانت ۱۰۰٪ اورجینال")}</h2>
-    <p class="guaranty-lead">${br(s.coffeeInfoLead || "")}</p>
-    <div class="guaranty-grid">
-      <div class="g-item"><b>✓ ${esc(s.guaranty1Title || "")}</b><span>${br(s.guaranty1Desc || "")}</span></div>
-      <div class="g-item"><b>✈️ ${esc(s.guaranty2Title || "")}</b><span>${br(s.guaranty2Desc || "")}</span></div>
-      <div class="g-item"><b>🧾 ${esc(s.guaranty3Title || "")}</b><span>${br(s.guaranty3Desc || "")}</span></div>
-    </div>
-  </section>`;
-
-  return topButtons + flashRibbon + guarantySection;
-}
-
-function catPage(id) {
-  const c = catById(id);
-  if (!c) return `<p>این دسته پیدا نشد. <a href="#home" style="color:var(--cu)">بازگشت</a></p>`;
-  const subs = DATA.subcategories.filter(s => s.cat === id);
-  const bs = DATA.brands.filter(b => b.cat === id);
-  const prods = DATA.products.filter(p => p.cat === id);
-
-  const subSection = subs.length
-    ? `<h3 style="margin:.5rem 0 .7rem">انواع و بخش‌های ${esc(c.name)}</h3>
-       <div class="tiles">${subs.map(s => `<a class="tile rv" href="#sub/${s.id}">
-         <div class="ic">${s.img ? `<img src="${esc(s.img)}" alt="">` : esc(s.icon || "☕")}</div>
-         <b>${esc(s.name)}</b>
-         <small>${fa(DATA.products.filter(p => p.sub === s.id).length)} محصول</small></a>`).join("")}</div>`
-    : "";
-
-  const brandSection = bs.length
-    ? `<h3 style="margin:.6rem 0 .6rem">برندها</h3><div class="tiles">${bs.map(b => `<a class="tile rv" href="#brand/${b.id}">
-      <div class="ic">${b.img ? `<img src="${esc(b.img)}" alt="">` : "🏷️"}</div><b style="font-family:'Playfair Display',serif;font-size:1.05rem">${esc(b.name)}</b>
-      <small>${fa(DATA.products.filter(p => p.brand === b.id).length)} محصول</small></a>`).join("")}</div>`
-    : "";
-
-  const mainCol = `<div class="crumb"><a href="#home">خانه</a> / ${esc(c.name)}</div>
-    <h2>${esc(c.icon || "")} ${esc(c.name)}</h2>
-    ${subSection}
-    ${brandSection}
-    <h3 style="margin:.8rem 0 .6rem">همه محصولات ${esc(c.name)}</h3>
-    ${grid(prods)}`;
-
-  if (c.hasSidebar) {
-    const sideCol = `<aside class="side-box">
-      <h3>${esc(c.sidebarTitle || ("بخش کناری " + c.name))}</h3>
-      <p>${br(c.sidebarText || "")}</p>
-    </aside>`;
-    return `<div class="cat-layout has-sidebar"><div>${mainCol}</div>${sideCol}</div>`;
-  }
-
-  return `<div class="cat-layout"><div>${mainCol}</div></div>`;
-}
 
 function subPage(id) {
   const s = subById(id);
@@ -467,13 +359,7 @@ function imgBox(coll, id, f, url) {
 
 function adminPage() {
   if (sb && !ADMIN) return `<h2>ورود مدیر</h2><div class="ad-item"><label>ایمیل</label><input id="aEmail" type="email" dir="ltr"><label>رمز</label><input id="aPass" type="password" dir="ltr"><p id="aMsg" style="color:#c0392b"></p><button class="btn" data-act="login">ورود</button></div>`;
-  const tabs = [
-    ["products", "🛍️ محصولات و فروش ویژه"],
-    ["categories", "🗂️ دسته‌ها و سایدبار"],
-    ["subcategories", "📑 زیرمجموعه‌ها"],
-    ["brands", "🏷️ برندها"],
-    ["settings", "⚙️ تنظیمات و متن‌ها"]
-  ];
+  const tabs = [["products", "🛍️ محصولات و فروش ویژه"], ["categories", "🗂️ دسته‌ها"], ["subcategories", "📑 زیرمجموعه‌ها"], ["brands", "🏷️ برندها"], ["orders", "🧾 سفارش‌ها و فروش"], ["customers", "👥 مشتریان"], ["requests", "📦 درخواست کالا"], ["reviews", "⭐ نظرات"], ["coupons", "🎟️ کد تخفیف"], ["faq", "❓ سوالات متداول"], ["settings", "⚙️ تنظیمات و متن‌ها"]];
   let body = "";
 
   if (ATAB === "products") {
@@ -522,6 +408,8 @@ function adminPage() {
       <label>دسته</label><select data-ent="brands" data-id="${b.id}" data-f="cat">${DATA.categories.map(c => `<option value="${c.id}" ${b.cat === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
       ${imgBox("brands", b.id, "img", b.img)}
       <div style="margin-top:.6rem"><button class="add" style="background:#b03a2e" data-act="delb" data-id="${b.id}">حذف برند</button></div></details>`).join("");
+  } else if (["orders", "customers", "requests", "reviews", "coupons", "faq"].includes(ATAB)) {
+    body = adminExtra();
   } else {
     const s = DATA.settings;
     body = `<div class="ad-item">
@@ -539,6 +427,11 @@ function adminPage() {
       <label>متن کارت ضمانت ۳</label><textarea rows="2" data-set="guaranty3Desc">${esc(s.guaranty3Desc)}</textarea>
       <label>عنوان درباره ما</label><input data-set="aboutTitle" value="${esc(s.aboutTitle)}">
       <label>متن درباره ما</label><textarea rows="3" data-set="aboutText">${esc(s.aboutText)}</textarea>
+      <label>شماره‌های تماس (هر شماره در یک خط)</label><textarea rows="4" dir="ltr" data-set="phones">${esc(s.phones)}</textarea>
+      <label>ایمیل</label><input dir="ltr" data-set="email" value="${esc(s.email)}">
+      <label>نام کاربری اینستاگرام (بدون @)</label><input dir="ltr" data-set="instagram" value="${esc(s.instagram)}">
+      <label>متن ضمانت مراقبت ۲۴ ساعته</label><textarea rows="2" data-set="care24">${esc(s.care24)}</textarea>
+      <label>متن ضمانت بازگشت هزینه ۴۸ ساعته</label><textarea rows="2" data-set="return48">${esc(s.return48)}</textarea>
       <div style="margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap"><button class="add" data-act="export">دانلود پشتیبان (JSON)</button>
       <label class="add" style="cursor:pointer;margin:0">بارگذاری پشتیبان<input type="file" accept=".json" data-import style="display:none"></label>
       ${sb ? `<button class="add" data-act="logout">خروج</button>` : ""}</div></div>`;
@@ -591,16 +484,6 @@ async function toUrl(file) {
 }
 
 /* ---------- سبد و مسیریابی ---------- */
-function renderCart() {
-  $("cnt").textContent = fa(cart.reduce((s, i) => s + i.q, 0));
-  let total = 0;
-  $("cartBody").innerHTML = cart.length ? cart.map(i => {
-    const p = prodById(i.id); if (!p) return "";
-    total += p.price * i.q;
-    return `<div class="it"><div><b>${esc(p.name)}</b><br><small>${money(p.price)}</small></div><div class="q"><button data-m="${p.id}">−</button><span>${fa(i.q)}</span><button data-p="${p.id}">+</button></div></div>`;
-  }).join("") : "<p>سبد خرید خالی است.</p>";
-  $("total").textContent = fa(total) + " " + (DATA.settings.unit || "");
-}
 
 function setQty(id, d) {
   const it = cart.find(i => i.id === id);
@@ -612,25 +495,7 @@ const openCart = o => { $("drawer").classList.toggle("open", o); $("shade").clas
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 }) : null;
 const watch = () => document.querySelectorAll(".rv:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 
-function render() {
-  if (!DATA) return;
-  const h = (location.hash || "#home").slice(1), parts = h.split("/"), r = parts[0], id = parts[1];
-  const home = !h || h === "home" || h === "shop" || h === "about";
-  $("homeTop").style.display = home ? "" : "none"; $("about").style.display = home ? "" : "none";
-  const v = $("view");
-  v.innerHTML = r === "cat" ? catPage(id)
-    : r === "sub" ? subPage(id)
-    : r === "brand" ? brandPage(id)
-    : r === "p" ? prodPage(id)
-    : r === "admin" ? adminPage()
-    : homePage();
-  renderCart(); watch();
-  if (h === "shop" && $("flashSection")) $("flashSection").scrollIntoView({ behavior: "smooth" });
-  else if (h === "about") $("about").scrollIntoView({ behavior: "smooth" });
-  else window.scrollTo(0, 0);
-}
 
-function rerenderAdmin() { const y = window.scrollY; $("view").innerHTML = adminPage(); window.scrollTo(0, y); }
 function touch() { DIRTY = true; msg("تغییرات ذخیره‌نشده دارید", 1); }
 
 document.addEventListener("click", async e => {
@@ -699,13 +564,378 @@ document.addEventListener("change", async e => {
 document.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.oid) { d.open ? OPEN.add(d.dataset.oid) : OPEN.delete(d.dataset.oid); } }, true);
 $("cartBtn").onclick = () => openCart(true);
 $("closeCart").onclick = $("shade").onclick = () => openCart(false);
-$("order").onclick = () => {
-  if (!cart.length) { alert("سبد خرید خالی است."); return; }
-  let total = 0;
-  const lines = cart.map(i => { const p = prodById(i.id); if (!p) return ""; const b = brandById(p.brand); total += p.price * i.q; return `• ${p.name}${b ? " (" + b.name + ")" : ""}${p.w ? " - " + p.w : ""} × ${fa(i.q)} = ${fa(p.price * i.q)} ${DATA.settings.unit}`; }).filter(Boolean);
-  const m = `سلام، سفارش از سایت الپر کافی:\n\n${lines.join("\n")}\n\nجمع کل: ${fa(total)} ${DATA.settings.unit}\n\nنام: ${$("cName").value || "—"}\nشماره تماس: ${$("cPhone").value || "—"}\nآدرس: ${$("cCity").value || "—"}`;
-  window.location.href = "https://api.whatsapp.com/send?phone=" + DATA.settings.whatsapp + "&text=" + encodeURIComponent(m);
+/* ===== نسخه ۲: دسته‌بندی جدید، سبد و پرداخت، نظرات، درخواست کالا، پنل کامل ===== */
+const DV = 2;
+let FILT = { sub: "", brand: "" }, COUPON = null, RECS = [], REV = { stars: 5 };
+const RK = "alper_records";
+const stars = n => "★".repeat(n) + "☆".repeat(5 - n);
+const maskName = n => { n = String(n || "").trim(); return n ? n[0] + "***" : "***"; };
+const telHref = n => "tel:" + (n.startsWith("90") ? "+" + n : n.startsWith("09") ? "+98" + n.slice(1) : n);
+const today = () => new Date().toLocaleDateString("fa-IR");
+
+function defaultSettings() {
+  return {
+    whatsapp: "905073150715", unit: "تومان",
+    phones: "905073150715\n905315900991\n09121192077\n09021192077",
+    email: "Alijafarnejad60@gmail.com", instagram: "alparcoffee",
+    flashTitle: "فروش ویژه امروز", flashBadge: "تخفیف داغ روزانه · ظرفیت محدود",
+    coffeeInfoTitle: "درباره قهوه‌ها و ضمانت ۱۰۰٪ اورجینال",
+    coffeeInfoLead: "ما قهوه‌ها را ۱۰۰٪ اورجینال و مستقیم از استارباکس و برندهای معتبر تهیه می‌کنیم و بدون هیچ واسطه‌ای به سراسر ایران می‌فرستیم.",
+    guaranty1Title: "۱۰۰٪ اورجینال و مستقیم", guaranty1Desc: "خرید مستقیم و اصیل از استارباکس بدون هیچ‌گونه واسطه یا دست‌به‌دست شدن.",
+    guaranty2Title: "ارسال مستقیم به سراسر ایران", guaranty2Desc: "بسته‌بندی ایمن و ارسال مستقیم از ترکیه به تهران و همه شهرهای ایران.",
+    guaranty3Title: "ضمانت اصالت و فاکتور مبدأ", guaranty3Desc: "همه قهوه‌ها ضمانت اورجینال بودن دارند و فاکتور خرید از فروشگاه مبدأ در اختیارتان قرار می‌گیرد.",
+    care24: "۲۴ ساعته مراقب کالای شما هستیم و تضمین می‌کنیم کالا دقیق و سالم به دست شما برسد.",
+    return48: "تا ۴۸ ساعت بعد از تحویل سفارش، در صورت مشکل‌دار بودن کالا و تشخیص کارشناسان، پس از بررسی هزینه تمام و کمال بازگردانده می‌شود.",
+    aboutTitle: "درباره الپر کافی",
+    aboutText: "الپر کافی (ALPAR COFFEE) برای دوستداران قهوه ساخته شده است؛ جایی که قهوه‌های منتخب ترکیه را بدون واسطه و مستقیم به سراسر ایران می‌رسانیم.\n\nما از برندهای معتبر مثل استارباکس و برندهای شناخته‌شده ترکیه خرید می‌کنیم، کالا را دقیق بسته‌بندی می‌کنیم و تا لحظه تحویل مراقب سفارش شما هستیم.\n\nاگر کالایی که می‌خواهید در سایت نیست، از بخش «درخواست کالا» برایمان بفرستید؛ ما برایتان تهیه و ارسال می‌کنیم."
+  };
+}
+function defaults() {
+  const C = (id, name, icon, hasSidebar = false, st = "", sx = "") => ({ id, name, icon, img: "", hasSidebar, sidebarTitle: st, sidebarText: sx });
+  const S = (id, cat, name, icon) => ({ id, cat, name, icon, img: "" });
+  const B = (id, cat, name) => ({ id, cat, name, img: "" });
+  let PN = 0;
+  const P = (cat, sub, brand, name, price, oldPrice, w, c, desc, hot = false) => ({ id: "p" + (++PN), cat, sub, brand, name, price, oldPrice, w, desc, feats: "", imgs: [], stock: true, hot, c });
+  return {
+    v: DV, settings: defaultSettings(),
+    categories: [C("coffee", "انواع قهوه", "☕"), C("matcha", "ماچا", "🍵"), C("choc", "شکلات", "🍫", true, "راهنمای بخش شکلات", "در بخش شکلات برند مورد نظر را انتخاب کنید؛ محصولات همان برند نمایش داده می‌شود."), C("mugflask", "ماگ و فلاسک", "🥤"), C("acc", "اکسسوری قهوه", "🫖")],
+    subcategories: [S("turkish", "coffee", "قهوه ترک", "🫖"), S("instant", "coffee", "قهوه فوری", "⚡"), S("beans", "coffee", "دانه قهوه", "🫘"), S("ground", "coffee", "قهوه آسیاب‌شده", "🥄")],
+    brands: [B("starbucks", "coffee", "Starbucks"), B("kd", "coffee", "Kahve Dünyası"), B("me", "coffee", "Mehmet Efendi"), B("nescafe", "coffee", "Nescafé"), B("kdc", "choc", "Kahve Dünyası"), B("ulker", "choc", "Ülker"), B("sbm", "mugflask", "Starbucks"), B("stanley", "mugflask", "Stanley")],
+    products: [
+      P("coffee", "beans", "starbucks", "دانه قهوه اسپرسو رست استارباکس", 950000, 1250000, "۴۵۰ گرم", "#2c1a10", "رست تیره با طعم شکلاتی و کرمای غلیظ.", true),
+      P("coffee", "turkish", "me", "قهوه ترک سنتی مهمت افندی", 380000, 480000, "۲۵۰ گرم", "#7a4a2b", "آسیاب بسیار ریز، مناسب قهوه‌جوش و فنجان ترک.", true),
+      P("coffee", "instant", "nescafe", "قهوه فوری کلاسیک", 360000, 0, "۲۰۰ گرم", "#6e2c00", "حل‌شدن سریع و طعم پررنگ."),
+      P("coffee", "ground", "starbucks", "قهوه آسیاب‌شده فیلتری", 820000, 0, "۲۵۰ گرم", "#6b3d22", "مناسب فرنچ‌پرس، وی‌۶۰ و قهوه‌ساز دمی."),
+      P("choc", "", "kdc", "شکلات قهوه", 490000, 600000, "۲۲۰ گرم", "#4a2a17", "شکلات با مغز و طعم قهوه اصل."),
+      P("choc", "", "ulker", "شکلات تلخ ترک", 410000, 0, "۱۸۰ گرم", "#2a170c", "شکلات تلخ با کیفیت بالا."),
+      P("mugflask", "", "sbm", "ماگ سرامیکی استارباکس", 980000, 0, "۳۵۵ میل", "#1f6f4a", "ماگ سرامیکی طرح‌دار."),
+      P("mugflask", "", "stanley", "فلاسک استنلی", 3200000, 0, "۱ لیتر", "#2f5d50", "فلاسک ضدزنگ، نگهدارنده گرما و سرما.")
+    ],
+    coupons: [{ id: uid(), code: "ALPAR10", type: "percent", value: 10, active: false }],
+    faq: [
+      ["کالاها اورجینال هستند؟", "بله. همه قهوه‌ها و کالاها را مستقیم از برندها و فروشگاه‌های معتبر ترکیه تهیه می‌کنیم و فاکتور فروشگاه مبدأ در اختیار شما قرار می‌گیرد."],
+      ["سفارش چگونه ثبت می‌شود؟", "کالا را به سبد اضافه کنید، مرحله بعد را بزنید، اطلاعات تحویل را وارد کنید و سفارش را در واتساپ برای ما بفرستید. کارشناس ما هماهنگی نهایی را انجام می‌دهد."],
+      ["پرداخت چطور انجام می‌شود؟", "نحوه پرداخت بعد از ثبت سفارش در واتساپ هماهنگ می‌شود. قبل از پرداخت، مبلغ نهایی و جزئیات سفارش برای شما تأیید می‌شود."],
+      ["هزینه و زمان ارسال چقدر است؟", "هزینه و زمان ارسال به وزن سفارش و شهر مقصد بستگی دارد و قبل از نهایی شدن سفارش به شما اعلام می‌شود."],
+      ["به همه شهرهای ایران ارسال می‌کنید؟", "بله، قهوه را مستقیم از ترکیه به سراسر ایران ارسال می‌کنیم."],
+      ["اگر کالا سالم نرسید چه می‌شود؟", "تا ۴۸ ساعت بعد از تحویل سفارش، در صورت مشکل‌دار بودن کالا و تشخیص کارشناسان، پس از بررسی هزینه تمام و کمال بازگردانده می‌شود."],
+      ["در مسیر ارسال از سفارشم خبر می‌گیرم؟", "بله. ۲۴ ساعته مراقب کالای شما هستیم و از طریق واتساپ وضعیت سفارش را اعلام می‌کنیم."],
+      ["کالایی که در سایت نیست را هم می‌توانید تهیه کنید؟", "بله. از بخش «درخواست کالا» لینک یا توضیحات کالا را بفرستید؛ ما بررسی می‌کنیم، قیمت می‌گوییم و در صورت تأیید شما می‌خریم و می‌فرستیم."],
+      ["کد تخفیف دارم؛ کجا وارد کنم؟", "در صفحه تکمیل سفارش (بعد از زدن «مرحله بعد» در سبد خرید) کد را وارد و اعمال کنید."],
+      ["چطور می‌توانم سفارش را اصلاح یا لغو کنم؟", "پیش از ارسال، از طریق واتساپ با ما در ارتباط باشید تا سفارش را اصلاح یا لغو کنیم."],
+      ["قهوه تازه است؟", "بله؛ تاریخ تولید و انقضا روی بسته‌بندی کالا درج شده است. کالاها در بسته‌بندی ایمن ارسال می‌شوند."],
+      ["چطور با شما در ارتباط باشم؟", "از طریق واتساپ، تماس تلفنی، ایمیل یا اینستاگرام. راه‌های ارتباطی در پایین سایت و صفحه درباره ما آمده است."]
+    ].map(x => ({ id: uid(), q: x[0], a: x[1] })),
+    reviews: []
+  };
+}
+function applySettingsToDom() { const s = DATA.settings; $("waLink").href = "https://wa.me/" + s.whatsapp; }
+async function load() {
+  DATA = defaults();
+  if (sb) {
+    try { const { data } = await sb.from("settings").select("value").eq("key", ROW).maybeSingle(); if (data && data.value && data.value.categories) DATA = data.value; } catch (e) { console.warn("load failed", e); }
+  } else {
+    try { const l = JSON.parse(localStorage.getItem("alper_shop") || "null"); if (l && l.categories) DATA = l; } catch (e) {}
+  }
+  if ((DATA.v || 1) < DV) {
+    const old = DATA, nd = defaults(), os = Object.assign({}, old.settings || {});
+    const cmap = { mug: "mugflask", flask: "mugflask", tools: "acc", perfume: "acc" }, smap = { beans: "beans", powder: "ground", instant: "instant" };
+    if (os.whatsapp === "905000000000") delete os.whatsapp;
+    if (/متن این بخش را با داستان/.test(os.aboutText || "")) delete os.aboutText;
+    nd.settings = Object.assign(nd.settings, os);
+    nd.products = (old.products || []).map(p => Object.assign({}, p, { cat: cmap[p.cat] || p.cat, sub: p.cat === "coffee" ? (smap[p.sub] || "") : "" }));
+    (old.brands || []).forEach(b => { if (!nd.brands.find(x => x.id === b.id)) nd.brands.push(Object.assign({}, b, { cat: cmap[b.cat] || b.cat })); });
+    DATA = nd;
+  }
+  DATA.settings = Object.assign(defaultSettings(), DATA.settings || {});
+  const dd = defaults();
+  ["categories", "subcategories", "brands", "products", "coupons", "faq", "reviews"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = dd[k] || []; });
+  DATA.v = DV; applySettingsToDom();
+}
+
+/* ---------- ثبت اطلاعات (سفارش، نظر، درخواست) ---------- */
+const locRecs = () => { try { return JSON.parse(localStorage.getItem(RK) || "[]"); } catch (e) { return []; } };
+async function recAdd(kind, data) {
+  const r = { id: uid() + uid(), kind, data, created: new Date().toISOString() };
+  if (sb) { const { error } = await sb.from("shop_records").insert({ id: r.id, kind, data }); if (error) throw error; }
+  else { const a = locRecs(); a.unshift(r); localStorage.setItem(RK, JSON.stringify(a)); }
+  return r;
+}
+async function recList(kind) {
+  if (sb) { const { data, error } = await sb.from("shop_records").select("*").eq("kind", kind).order("created_at", { ascending: false }).limit(500); if (error) throw error; return data.map(x => ({ id: x.id, kind: x.kind, data: x.data, created: x.created_at })); }
+  return locRecs().filter(r => r.kind === kind);
+}
+async function recUpd(id, data) {
+  if (sb) { const { error } = await sb.from("shop_records").update({ data }).eq("id", id); if (error) throw error; }
+  else { const a = locRecs(), r = a.find(x => x.id === id); if (r) { r.data = data; localStorage.setItem(RK, JSON.stringify(a)); } }
+}
+async function recDel(id) {
+  if (sb) { const { error } = await sb.from("shop_records").delete().eq("id", id); if (error) throw error; }
+  else localStorage.setItem(RK, JSON.stringify(locRecs().filter(x => x.id !== id)));
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+const waOpen = text => { window.location.href = "https://api.whatsapp.com/send?phone=" + DATA.settings.whatsapp + "&text=" + encodeURIComponent(text); };
+
+/* ---------- صفحات سایت ---------- */
+const contactHtml = () => {
+  const s = DATA.settings, ph = String(s.phones || "").split("\n").map(x => x.trim()).filter(Boolean);
+  return `<div class="ct">${ph.map(n => `<a href="${telHref(n)}" dir="ltr">${n.startsWith("90") ? "🇹🇷" : "🇮🇷"} ${esc(n)}</a>`).join("")}
+    ${s.email ? `<a href="mailto:${esc(s.email)}" dir="ltr">✉️ ${esc(s.email)}</a>` : ""}
+    ${s.instagram ? `<a href="https://instagram.com/${esc(s.instagram)}" target="_blank" rel="noopener" dir="ltr">📸 @${esc(s.instagram)}</a>` : ""}</div>`;
 };
+const instaCard = () => DATA.settings.instagram ? `<a class="insta rv" href="https://instagram.com/${esc(DATA.settings.instagram)}" target="_blank" rel="noopener">
+  <span class="ig-ic">📸</span><div><b>صفحه اینستاگرام ما</b><small dir="ltr">@${esc(DATA.settings.instagram)}</small><span>ما را فالو کنید و تازه‌ترین محصولات را ببینید</span></div><i>فالو ←</i></a>` : "";
+function renderFooter() { $("ftContact").innerHTML = contactHtml() + `<div class="ft-l"><a href="#faq">سوالات متداول</a><a href="#request">درخواست کالا</a><a href="#reviews">نظرات</a><a href="#about">درباره ما</a></div>`; }
+function renderMenu() {
+  $("menuList").innerHTML = `<a href="#home">🏠 خانه</a><a href="#shop">🔥 فروش ویژه</a>` + DATA.categories.map(c => `<div class="mi-c"><a href="#cat/${c.id}">${esc(c.icon || "")} ${esc(c.name)}</a>${DATA.subcategories.filter(s => s.cat === c.id).map(s => `<a class="sub" href="#cat/${c.id}/${s.id}">${esc(s.name)}</a>`).join("")}</div>`).join("") +
+    `<a href="#request">📦 درخواست کالا</a><a href="#reviews">⭐ نظرات مشتریان</a><a href="#faq">❓ سوالات متداول</a><a href="#about">ℹ️ درباره ما</a>` +
+    (DATA.settings.instagram ? `<a href="https://instagram.com/${esc(DATA.settings.instagram)}" target="_blank" rel="noopener">📸 اینستاگرام</a>` : "");
+}
+const rvCard = r => `<div class="rv-card"><div class="stars">${stars(r.stars)}</div><p>${br(r.text)}</p><small>${esc(r.name)} · ${esc(r.date || "")}</small></div>`;
+function reviewsStrip() {
+  const rv = DATA.reviews || [], avg = rv.length ? rv.reduce((s, r) => s + r.stars, 0) / rv.length : 0;
+  return `<section class="rv-box rv"><div class="rv-top"><h2>نظرات مشتریان</h2>${rv.length ? `<div class="rv-avg">★ ${fa(avg.toFixed(1))} <small>از ${fa(rv.length)} نظر</small></div>` : ""}</div>
+    ${rv.length ? `<div class="rv-row">${rv.slice(0, 10).map(rvCard).join("")}</div>` : `<p>هنوز نظری ثبت نشده است؛ اولین نفر باشید.</p>`}
+    <a class="btn ghost" href="#reviews" style="margin-top:.7rem">مشاهده همه و ثبت نظر ←</a></section>`;
+}
+function homePage() {
+  const hot = DATA.products.filter(p => p.hot), s = DATA.settings;
+  const topButtons = `<div class="top-nav-cats">${DATA.categories.map(c => `<a class="top-cat-btn" href="#cat/${c.id}"><span>${esc(c.icon || "☕")}</span><span>${esc(c.name)}</span></a>`).join("")}</div>`;
+  const flash = `<section class="hot-ribbon-wrap rv" id="flashSection"><div class="hot-ribbon-top"><div class="hot-ribbon-title"><span>🔥</span><span>${esc(s.flashTitle || "")}</span></div><span class="hot-ribbon-pill">${esc(s.flashBadge || "")}</span></div>
+    ${hot.length ? `<div class="grid">${hot.map(pCard).join("")}</div>` : `<p style="margin:0;color:#ffe4e6">در حال حاضر محصولی در فروش ویژه نیست.</p>`}</section>`;
+  const guar = `<section class="guaranty-box rv"><h2>${esc(s.coffeeInfoTitle)}</h2><p class="guaranty-lead">${br(s.coffeeInfoLead)}</p><div class="guaranty-grid">
+    <div class="g-item"><b>✓ ${esc(s.guaranty1Title)}</b><span>${br(s.guaranty1Desc)}</span></div><div class="g-item"><b>✈️ ${esc(s.guaranty2Title)}</b><span>${br(s.guaranty2Desc)}</span></div>
+    <div class="g-item"><b>🧾 ${esc(s.guaranty3Title)}</b><span>${br(s.guaranty3Desc)}</span></div><div class="g-item"><b>🛡️ مراقبت ۲۴ ساعته</b><span>${br(s.care24)}</span></div>
+    <div class="g-item"><b>↩️ بازگشت هزینه تا ۴۸ ساعت</b><span>${br(s.return48)}</span></div></div></section>`;
+  const req = `<a class="req-cta rv" href="#request"><span>📦</span><div><b>کالایی که می‌خواهید در سایت نیست؟</b><small>لینک یا توضیحات را بفرستید؛ ما می‌خریم و می‌فرستیم.</small></div><i>درخواست کالا ←</i></a>`;
+  return topButtons + flash + req + guar + reviewsStrip() + instaCard();
+}
+function catPage(id) {
+  const c = catById(id);
+  if (!c) return `<p>این دسته پیدا نشد. <a href="#home" style="color:var(--cu)">بازگشت</a></p>`;
+  const subs = DATA.subcategories.filter(s => s.cat === id), bs = DATA.brands.filter(b => b.cat === id);
+  const list = DATA.products.filter(p => p.cat === id && (!FILT.sub || p.sub === FILT.sub) && (!FILT.brand || p.brand === FILT.brand));
+  const chip = (k, v, label, on) => `<button type="button" class="chip ${on ? "on" : ""}" data-${k}="${v}">${label}</button>`;
+  const subRow = subs.length ? `<div class="chips"><b>نوع:</b>${chip("fsub", "", "همه", !FILT.sub)}${subs.map(s => chip("fsub", s.id, esc((s.icon || "") + " " + s.name), FILT.sub === s.id)).join("")}</div>` : "";
+  const brandRow = bs.length ? `<div class="chips"><b>برند مورد نظر را انتخاب کنید:</b>${chip("fbrand", "", "همه برندها", !FILT.brand)}${bs.map(b => chip("fbrand", b.id, esc(b.name), FILT.brand === b.id)).join("")}</div>` : "";
+  const main = `<div class="crumb"><a href="#home">خانه</a> / ${esc(c.name)}</div><h2>${esc(c.icon || "")} ${esc(c.name)}</h2>${subRow}${brandRow}
+    <div class="muted-count">${fa(list.length)} محصول</div>${grid(list)}`;
+  if (c.hasSidebar) return `<div class="cat-layout has-sidebar"><div>${main}</div><aside class="side-box"><h3>${esc(c.sidebarTitle || "")}</h3><p>${br(c.sidebarText || "")}</p></aside></div>`;
+  return `<div class="cat-layout"><div>${main}</div></div>`;
+}
+function faqPage() {
+  return `<div class="crumb"><a href="#home">خانه</a> / سوالات متداول</div><h2>سوالات متداول</h2>
+    ${DATA.faq.map(f => `<details class="faq-item"><summary>${esc(f.q)}</summary><p>${br(f.a)}</p></details>`).join("")}
+    <div class="req-cta"><span>💬</span><div><b>پاسخ سؤالتان را پیدا نکردید؟</b><small>در واتساپ بپرسید.</small></div><a class="btn wa" href="https://wa.me/${esc(DATA.settings.whatsapp)}">واتساپ</a></div>`;
+}
+function aboutPage() {
+  const s = DATA.settings;
+  return `<div class="crumb"><a href="#home">خانه</a> / درباره ما</div><h2>${esc(s.aboutTitle)}</h2>
+    <div class="about-hero rv"><p>${br(s.aboutText)}</p></div>
+    <div class="guaranty-grid" style="margin:1rem 0">
+      <div class="g-item rv"><b>☕ ۱۰۰٪ اورجینال</b><span>${br(s.guaranty1Desc)}</span></div><div class="g-item rv"><b>✈️ ارسال مستقیم از ترکیه</b><span>${br(s.guaranty2Desc)}</span></div>
+      <div class="g-item rv"><b>🛡️ مراقبت ۲۴ ساعته</b><span>${br(s.care24)}</span></div><div class="g-item rv"><b>↩️ بازگشت هزینه تا ۴۸ ساعت</b><span>${br(s.return48)}</span></div></div>
+    <h3 style="margin:1.2rem 0 .5rem">مراحل خرید از الپر کافی</h3>
+    <div class="guaranty-grid"><div class="g-item rv"><b>۱. انتخاب کالا</b><span>کالا را به سبد اضافه کنید یا کالای دلخواه را درخواست دهید.</span></div>
+      <div class="g-item rv"><b>۲. ثبت سفارش</b><span>اطلاعات تحویل را وارد و سفارش را در واتساپ ارسال کنید.</span></div>
+      <div class="g-item rv"><b>۳. خرید و ارسال</b><span>کالا از ترکیه خریداری و مستقیم برای شما ارسال می‌شود.</span></div>
+      <div class="g-item rv"><b>۴. تحویل و ضمانت</b><span>تا ۴۸ ساعت پس از تحویل، ضمانت بازگشت هزینه برای کالای مشکل‌دار.</span></div></div>
+    <h3 style="margin:1.2rem 0 .5rem">راه‌های ارتباطی</h3>${contactHtml()}${instaCard()}`;
+}
+function reviewsPage() {
+  const rv = DATA.reviews || [];
+  return `<div class="crumb"><a href="#home">خانه</a> / نظرات مشتریان</div><h2>نظرات مشتریان</h2>
+    ${rv.length ? `<div class="rv-row wrap">${rv.map(rvCard).join("")}</div>` : `<p>هنوز نظری ثبت نشده است.</p>`}
+    <div class="card co-form" style="margin-top:1rem"><h3>ثبت نظر شما</h3>
+      <label>نام</label><input id="rvName"><label>شماره تماس (نمایش داده نمی‌شود)</label><input id="rvPhone" inputmode="tel" dir="ltr">
+      <label>امتیاز</label><div class="star-pick" id="starPick">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-star="${n}" class="${n <= REV.stars ? "on" : ""}">★</button>`).join("")}</div>
+      <label>نظر شما (اختیاری)</label><textarea id="rvText" rows="3"></textarea><p id="rvMsg"></p>
+      <button class="btn" data-act="sendrev">ثبت نظر</button></div>`;
+}
+function requestPage() {
+  return `<div class="crumb"><a href="#home">خانه</a> / درخواست کالا</div><h2>📦 درخواست کالا</h2>
+    <p>کالای دلخواهتان (قهوه، ماگ، فلاسک، اکسسوری و ...) در سایت نیست؟ لینک یا توضیحات را بفرستید؛ بررسی می‌کنیم، قیمت اعلام می‌کنیم و در صورت تأیید شما می‌خریم و می‌فرستیم.</p>
+    <div class="card co-form"><label>لینک کالا (اختیاری)</label><input id="rqLink" dir="ltr" placeholder="https://..."><label>توضیحات کالا (نام، برند، تعداد، مشخصات)</label><textarea id="rqDesc" rows="4"></textarea>
+      <label>نام شما</label><input id="rqName"><label>شماره تماس</label><input id="rqPhone" inputmode="tel" dir="ltr"><p id="rqMsg"></p>
+      <button class="btn wa" data-act="sendreq">ثبت درخواست و ارسال در واتساپ</button></div>`;
+}
+const cartCalc = () => {
+  const sub = cart.reduce((s, i) => { const p = prodById(i.id); return s + (p ? p.price * i.q : 0); }, 0);
+  const disc = COUPON ? (COUPON.type === "percent" ? Math.round(sub * Number(COUPON.value) / 100) : Math.min(sub, Number(COUPON.value))) : 0;
+  return { sub, disc, total: sub - disc };
+};
+function sumHtml() {
+  const c = cartCalc();
+  return `${cart.map(i => { const p = prodById(i.id); return p ? `<div class="sum-r"><span>${esc(p.name)} × ${fa(i.q)}</span><b>${money(p.price * i.q)}</b></div>` : ""; }).join("")}
+    <div class="sum-r"><span>جمع کالاها</span><b>${money(c.sub)}</b></div>${c.disc ? `<div class="sum-r" style="color:#1f9d55"><span>تخفیف (${esc(COUPON.code)})</span><b>− ${money(c.disc)}</b></div>` : ""}
+    <div class="sum-r tot"><span>مبلغ قابل پرداخت</span><b>${money(c.total)}</b></div>`;
+}
+function checkoutPage() {
+  if (!cart.length) return `<div class="crumb"><a href="#home">خانه</a> / تکمیل سفارش</div><h2>تکمیل سفارش</h2><p>سبد خرید شما خالی است.</p><a class="btn" href="#home">بازگشت به فروشگاه</a>`;
+  return `<div class="crumb"><a href="#home">خانه</a> / تکمیل سفارش</div><h2>🧾 تکمیل سفارش</h2>
+    <div class="co-grid"><div class="card co-form"><h3>اطلاعات تحویل</h3>
+      <label>نام و نام خانوادگی *</label><input id="coName"><label>شماره تماس *</label><input id="coPhone" inputmode="tel" dir="ltr">
+      <label>شهر *</label><input id="coCity"><label>آدرس کامل *</label><textarea id="coAddr" rows="2"></textarea>
+      <label>ایمیل (اختیاری)</label><input id="coEmail" type="email" dir="ltr"><label>توضیحات (اختیاری)</label><textarea id="coNote" rows="2"></textarea></div>
+    <div><div class="card co-sum"><h3>خلاصه سفارش</h3><div id="coSum">${sumHtml()}</div>
+      <label>کد تخفیف</label><div class="code-row"><input id="coCode" dir="ltr" placeholder="مثلاً ALPAR10"><button class="add" data-act="applycode">اعمال</button></div><p id="coCodeMsg"></p>
+      <p id="coMsg" style="color:#c0392b"></p><button class="btn wa" style="width:100%" data-act="placeorder">ثبت سفارش و ارسال در واتساپ</button>
+      <small style="color:var(--mut)">پس از ارسال پیام در واتساپ، کارشناس ما سفارش را تأیید و هماهنگ می‌کند.</small></div></div></div>`;
+}
+
+/* ---------- سبد خرید ---------- */
+function renderCart() {
+  if (DATA) { const n0 = cart.length; cart = cart.filter(i => prodById(i.id)); if (cart.length !== n0) saveCart(); }
+  $("cnt").textContent = fa(cart.reduce((s, i) => s + i.q, 0));
+  $("cartBody").innerHTML = cart.length ? cart.map(i => {
+    const p = prodById(i.id); if (!p) return "";
+    return `<div class="it"><div style="flex:1"><b>${esc(p.name)}</b><br><small>${money(p.price)} × ${fa(i.q)} = ${money(p.price * i.q)}</small></div>
+      <div class="q"><button data-m="${p.id}">−</button><span>${fa(i.q)}</span><button data-p="${p.id}">+</button></div><button class="x" data-rm="${p.id}" title="حذف">🗑</button></div>`;
+  }).join("") : "<p>سبد خرید خالی است.</p>";
+  $("total").textContent = money(cartCalc().sub).replace(/&[a-z]+;/g, "");
+  const nb = $("nextBtn"); if (nb) nb.disabled = !cart.length;
+}
+function closePanels() { openCart(false); $("menuDrawer").classList.remove("open"); $("shade").classList.remove("open"); }
+function render() {
+  if (!DATA) return;
+  const h = (location.hash || "#home").slice(1), parts = h.split("/"), r = parts[0], id = parts[1];
+  if (r === "sub") { const s = subById(id); if (s) { location.replace("#cat/" + s.cat + "/" + s.id); return; } }
+  if (r === "cat") FILT = { sub: parts[2] || "", brand: "" };
+  const home = !h || h === "home" || h === "shop";
+  $("homeTop").style.display = home ? "" : "none"; closePanels();
+  const pages = { cat: () => catPage(id), brand: () => brandPage(id), p: () => prodPage(id), admin: adminPage, checkout: checkoutPage, request: requestPage, faq: faqPage, about: aboutPage, reviews: reviewsPage };
+  $("view").innerHTML = (pages[r] || homePage)();
+  renderCart(); renderMenu(); renderFooter(); watch(); if (r === "admin") fillRecs();
+  if (h === "shop" && $("flashSection")) $("flashSection").scrollIntoView({ behavior: "smooth" }); else window.scrollTo(0, 0);
+}
+function rerenderAdmin() { const y = window.scrollY; $("view").innerHTML = adminPage(); window.scrollTo(0, y); fillRecs(); }
+
+/* ---------- پنل: سفارش‌ها، مشتریان، درخواست‌ها، نظرات، کد تخفیف، سوالات ---------- */
+const ST = [["new", "جدید"], ["proc", "در حال پردازش"], ["sent", "ارسال شد"], ["done", "تحویل شد"], ["cancel", "لغو"]];
+function adminExtra() {
+  if (ATAB === "coupons") return `<button class="btn" data-act="newcp" style="margin-bottom:.7rem">+ کد تخفیف جدید</button>` + DATA.coupons.map(c => `<div class="ad-item"><label>کد</label><input data-ent="coupons" data-id="${c.id}" data-f="code" dir="ltr" value="${esc(c.code)}">
+    <label>نوع</label><select data-ent="coupons" data-id="${c.id}" data-f="type"><option value="percent" ${c.type === "percent" ? "selected" : ""}>درصدی</option><option value="amount" ${c.type === "amount" ? "selected" : ""}>مبلغ ثابت</option></select>
+    <label>مقدار (درصد یا مبلغ)</label><input type="number" data-num="1" data-ent="coupons" data-id="${c.id}" data-f="value" value="${esc(c.value)}">
+    <label><input type="checkbox" data-ent="coupons" data-id="${c.id}" data-f="active" ${c.active ? "checked" : ""}> فعال</label>
+    <button class="add" style="background:#b03a2e;margin-top:.5rem" data-act="delcp" data-id="${c.id}">حذف</button></div>`).join("");
+  if (ATAB === "faq") return `<button class="btn" data-act="newfq" style="margin-bottom:.7rem">+ سؤال جدید</button>` + DATA.faq.map(f => `<details class="ad-item" data-oid="${f.id}" ${OPEN.has(f.id) ? "open" : ""}><summary><b>${esc(f.q || "(سؤال)")}</b></summary>
+    <label>سؤال</label><input data-ent="faq" data-id="${f.id}" data-f="q" value="${esc(f.q)}"><label>پاسخ</label><textarea rows="3" data-ent="faq" data-id="${f.id}" data-f="a">${esc(f.a)}</textarea>
+    <button class="add" style="background:#b03a2e;margin-top:.5rem" data-act="delfq" data-id="${f.id}">حذف</button></details>`).join("");
+  return `<div id="recBox">در حال بارگذاری…</div>`;
+}
+async function fillRecs() {
+  const box = $("recBox"); if (!box) return;
+  const kind = { orders: "order", customers: "order", requests: "request", reviews: "review" }[ATAB];
+  try { RECS = await recList(kind); } catch (e) { box.innerHTML = "<p style='color:#c0392b'>خطا در دریافت اطلاعات: " + esc(e.message || e) + "</p>"; return; }
+  const stSel = r => `<select data-recst="${r.id}">${ST.map(x => `<option value="${x[0]}" ${(r.data.status || "new") === x[0] ? "selected" : ""}>${x[1]}</option>`).join("")}</select>`;
+  const del = r => `<button class="add" style="background:#b03a2e" data-act="delrec" data-id="${r.id}">حذف</button>`;
+  if (ATAB === "orders") {
+    const ok = RECS.filter(r => r.data.status !== "cancel"), rev = ok.reduce((s, r) => s + (r.data.total || 0), 0);
+    box.innerHTML = `<div class="note-b">تعداد سفارش‌ها: <b>${fa(RECS.length)}</b> · مجموع فروش (بدون لغوشده‌ها): <b>${money(rev)}</b></div>` + (RECS.map(r => { const o = r.data;
+      return `<details class="ad-item"><summary><b>${esc(o.name)}</b> — ${money(o.total || 0)} · ${esc(new Date(r.created).toLocaleDateString("fa-IR"))}</summary>
+        <p>📞 <a href="${telHref(o.phone)}" dir="ltr">${esc(o.phone)}</a> ${o.email ? " · ✉️ " + esc(o.email) : ""}<br>📍 ${esc(o.city)} — ${esc(o.address)}${o.note ? "<br>📝 " + esc(o.note) : ""}</p>
+        <ul>${(o.items || []).map(i => `<li>${esc(i.name)} × ${fa(i.q)} = ${money(i.price * i.q)}</li>`).join("")}</ul>
+        <p>جمع: ${money(o.sub || 0)}${o.disc ? ` · تخفیف (${esc(o.code)}): ${money(o.disc)}` : ""} · <b>قابل پرداخت: ${money(o.total || 0)}</b></p><label>وضعیت</label>${stSel(r)} ${del(r)}</details>`; }).join("") || "<p>هنوز سفارشی ثبت نشده.</p>");
+  } else if (ATAB === "customers") {
+    const m = {}; RECS.forEach(r => { const o = r.data, k = o.phone; (m[k] = m[k] || { name: o.name, phone: k, city: o.city, n: 0, sum: 0, last: r.created }).n++; if (o.status !== "cancel") m[k].sum += o.total || 0; });
+    const arr = Object.values(m).sort((a, b) => b.sum - a.sum);
+    box.innerHTML = `<div class="note-b">تعداد مشتریان: <b>${fa(arr.length)}</b> · برای حذف مشتری، تمام سفارش‌های ثبت‌شده با شماره تماس او حذف می‌شود.</div>` + (arr.map(c => `<div class="ad-item"><b>${esc(c.name)}</b> — ${esc(c.city || "")}<br>📞 <a href="${telHref(c.phone)}" dir="ltr">${esc(c.phone)}</a><br>${fa(c.n)} سفارش · مجموع خرید ${money(c.sum)}<div style="margin-top:.55rem"><button class="add" style="background:#b03a2e" data-act="delcustomer" data-phone="${esc(c.phone)}">حذف مشتری و تمام سفارش‌ها</button></div></div>`).join("") || "<p>هنوز مشتری ثبت نشده.</p>");
+  } else if (ATAB === "requests") {
+    box.innerHTML = RECS.map(r => { const o = r.data; return `<div class="ad-item"><b>${esc(o.name)}</b> · <a href="${telHref(o.phone)}" dir="ltr">${esc(o.phone)}</a> · ${esc(new Date(r.created).toLocaleDateString("fa-IR"))}
+      <p>${br(o.desc)}</p>${o.link ? `<p><a href="${esc(o.link)}" target="_blank" rel="noopener" dir="ltr">🔗 لینک کالا</a></p>` : ""}${stSel(r)} ${del(r)}</div>`; }).join("") || "<p>درخواستی ثبت نشده.</p>";
+  } else {
+    box.innerHTML = `<h3>نظرات در انتظار تأیید</h3>` + (RECS.filter(r => !r.data.approved).map(r => `<div class="ad-item"><b>${esc(r.data.name)}</b> · <span dir="ltr">${esc(r.data.phone)}</span> · <span class="stars">${stars(r.data.stars)}</span><p>${br(r.data.text)}</p>
+      <button class="add" data-act="approverev" data-id="${r.id}">✓ تأیید و انتشار (نام مخفی می‌شود)</button> ${del(r)}</div>`).join("") || "<p>نظر جدیدی نیست.</p>") +
+      `<h3 style="margin-top:1rem">نظرات منتشرشده (${fa(DATA.reviews.length)})</h3>` + DATA.reviews.map(v => `<div class="ad-item"><span class="stars">${stars(v.stars)}</span> ${esc(v.name)}<p>${br(v.text)}</p><button class="add" style="background:#b03a2e" data-act="delrev" data-id="${v.id}">حذف از سایت</button></div>`).join("") +
+      `<div class="ad-item"><b>افزودن دستی نظر (فقط نظر واقعی مشتریانتان، مثلاً از واتساپ)</b><label>نام</label><input id="mvName"><label>امتیاز (۱ تا ۵)</label><input id="mvStars" type="number" min="1" max="5" value="5"><label>متن</label><textarea id="mvText" rows="2"></textarea><button class="add" data-act="addrev" style="margin-top:.5rem">افزودن</button></div>`;
+  }
+}
+
+/* ---------- عملیات ---------- */
+const NEWACT = {
+  gocheckout() { if (!cart.length) return; closePanels(); location.hash = "#checkout"; },
+  applycode() {
+    const code = ($("coCode").value || "").trim().toUpperCase(), c = DATA.coupons.find(x => x.active && String(x.code).toUpperCase() === code);
+    COUPON = c || null; $("coSum").innerHTML = sumHtml();
+    $("coCodeMsg").textContent = c ? "✓ کد تخفیف اعمال شد" : "کد معتبر نیست"; $("coCodeMsg").style.color = c ? "#1f9d55" : "#c0392b";
+  },
+  async placeorder() {
+    const g = id => ($(id).value || "").trim(), name = g("coName"), phone = g("coPhone"), city = g("coCity"), addr = g("coAddr");
+    if (!name || !phone || !city || !addr) { $("coMsg").textContent = "لطفاً نام، شماره تماس، شهر و آدرس را وارد کنید."; return; }
+    const c = cartCalc(), items = cart.map(i => { const p = prodById(i.id); return p ? { id: p.id, name: p.name, price: p.price, q: i.q } : null; }).filter(Boolean);
+    const o = { name, phone, city, address: addr, email: g("coEmail"), note: g("coNote"), items, sub: c.sub, disc: c.disc, code: COUPON ? COUPON.code : "", total: c.total, status: "new" };
+    const btn = document.querySelector('[data-act="placeorder"]'); btn.disabled = true; btn.textContent = "در حال ثبت…";
+    try { await withTimeout(recAdd("order", o), 3500); } catch (e) { console.warn("order save failed", e); }
+    const lines = items.map(i => `• ${i.name} × ${fa(i.q)} = ${fa(i.price * i.q)} ${DATA.settings.unit}`);
+    const m = `سلام، سفارش از سایت الپر کافی (ALPAR COFFEE):\n\n${lines.join("\n")}\n\nجمع کالاها: ${fa(c.sub)} ${DATA.settings.unit}${c.disc ? `\nتخفیف (${COUPON.code}): ${fa(c.disc)}` : ""}\nمبلغ قابل پرداخت: ${fa(c.total)} ${DATA.settings.unit}\n\nنام: ${name}\nتلفن: ${phone}\nشهر: ${city}\nآدرس: ${addr}${o.email ? "\nایمیل: " + o.email : ""}${o.note ? "\nتوضیحات: " + o.note : ""}`;
+    cart = []; COUPON = null; saveCart(); waOpen(m);
+  },
+  async sendreq() {
+    const g = id => ($(id).value || "").trim(), o = { link: g("rqLink"), desc: g("rqDesc"), name: g("rqName"), phone: g("rqPhone"), status: "new" };
+    if (!o.name || !o.phone || (!o.desc && !o.link)) { $("rqMsg").textContent = "نام، شماره تماس و لینک یا توضیحات کالا را وارد کنید."; $("rqMsg").style.color = "#c0392b"; return; }
+    try { await withTimeout(recAdd("request", o), 3500); } catch (e) { console.warn(e); }
+    waOpen(`سلام، درخواست کالا از سایت الپر کافی:\n\n${o.desc}${o.link ? "\nلینک: " + o.link : ""}\n\nنام: ${o.name}\nتلفن: ${o.phone}`);
+  },
+  async sendrev() {
+    const g = id => ($(id).value || "").trim(), o = { name: g("rvName"), phone: g("rvPhone"), text: g("rvText"), stars: REV.stars, approved: false, date: today() };
+    if (!o.name || !o.phone) { $("rvMsg").textContent = "نام و شماره تماس را وارد کنید."; $("rvMsg").style.color = "#c0392b"; return; }
+    try { await withTimeout(recAdd("review", o), 3500); $("rvMsg").textContent = "✓ نظر شما ثبت شد و بعد از تأیید در سایت نمایش داده می‌شود. ممنون!"; $("rvMsg").style.color = "#1f9d55"; $("rvName").value = $("rvPhone").value = $("rvText").value = ""; }
+    catch (e) { $("rvMsg").textContent = "خطا در ثبت نظر؛ دوباره تلاش کنید."; $("rvMsg").style.color = "#c0392b"; }
+  },
+  newcp() { DATA.coupons.push({ id: uid(), code: "NEW" + Math.floor(Math.random() * 90 + 10), type: "percent", value: 10, active: true }); touch(); rerenderAdmin(); },
+  delcp(d) { DATA.coupons = DATA.coupons.filter(c => c.id !== d.id); touch(); rerenderAdmin(); },
+  newfq() { const f = { id: uid(), q: "سؤال جدید", a: "" }; DATA.faq.push(f); OPEN.add(f.id); touch(); rerenderAdmin(); },
+  delfq(d) { DATA.faq = DATA.faq.filter(f => f.id !== d.id); touch(); rerenderAdmin(); },
+  async delrec(d) { if (confirm("حذف شود؟")) { try { await recDel(d.id); } catch (e) { alert(e.message || e); } fillRecs(); } },
+  async delcustomer(d) {
+    const phone = String(d.phone || "").trim();
+    if (!phone) { alert("شماره تماس مشتری مشخص نیست؛ امکان حذف امن وجود ندارد."); return; }
+    const orders = RECS.filter(r => String((r.data || {}).phone || "").trim() === phone);
+    if (!orders.length) { alert("سفارشی برای این شماره تماس پیدا نشد."); return; }
+    if (!confirm(`مشتری با شماره ${phone} و تمام ${orders.length} سفارش ثبت‌شده او حذف شود؟ این کار قابل بازگشت نیست.`)) return;
+    try {
+      for (const order of orders) await recDel(order.id);
+      RECS = RECS.filter(r => String((r.data || {}).phone || "").trim() !== phone);
+      await fillRecs();
+      msg("مشتری و تمام سفارش‌های مرتبط حذف شدند.");
+    } catch (e) {
+      alert("حذف کامل نشد: " + (e.message || e) + "؛ فهرست را دوباره بارگذاری کنید.");
+      await fillRecs();
+    }
+  },
+  async approverev(d) {
+    const r = RECS.find(x => x.id === d.id); if (!r) return;
+    DATA.reviews.unshift({ id: uid(), name: maskName(r.data.name), stars: r.data.stars, text: r.data.text, date: r.data.date || today() });
+    try { await recUpd(r.id, Object.assign({}, r.data, { approved: true })); } catch (e) { alert(e.message || e); }
+    touch(); fillRecs();
+  },
+  delrev(d) { DATA.reviews = DATA.reviews.filter(v => v.id !== d.id); touch(); fillRecs(); },
+  addrev() { const n = ($("mvName").value || "").trim(), t = ($("mvText").value || "").trim(), s = Math.max(1, Math.min(5, Number($("mvStars").value) || 5)); if (!n) return; DATA.reviews.unshift({ id: uid(), name: maskName(n), stars: s, text: t, date: today() }); touch(); fillRecs(); }
+};
+document.addEventListener("click", e => {
+  const t = e.target;
+  const fs = t.closest("[data-fsub]"), fb = t.closest("[data-fbrand]"), rm = t.closest("[data-rm]"), st = t.closest("[data-star]");
+  if (fs || fb) { if (fs) FILT.sub = fs.dataset.fsub; if (fb) FILT.brand = fb.dataset.fbrand; const id = location.hash.slice(1).split("/")[1]; $("view").innerHTML = catPage(id); watch(); }
+  if (rm) { cart = cart.filter(i => i.id !== rm.dataset.rm); saveCart(); renderCart(); if (location.hash === "#checkout") render(); }
+  if (st) { REV.stars = Number(st.dataset.star); document.querySelectorAll("#starPick button").forEach(b => b.classList.toggle("on", Number(b.dataset.star) <= REV.stars)); }
+  if (t.closest("#menuBtn")) { $("menuDrawer").classList.add("open"); $("shade").classList.add("open"); }
+  if (t.closest("#closeMenu") || t.closest("#menuDrawer a")) closePanels();
+});
+document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b && NEWACT[b.dataset.act] && !b.dataset.old) NEWACT[b.dataset.act](b.dataset, b); });
+document.addEventListener("change", async e => {
+  const s = e.target.closest("[data-recst]"); if (!s) return;
+  const r = RECS.find(x => x.id === s.dataset.recst); if (!r) return;
+  r.data.status = s.value; try { await recUpd(r.id, r.data); } catch (err) { alert(err.message || err); }
+});
+$("shade").onclick = closePanels;
+let logoTaps = 0, logoT = null;
+document.querySelector(".logo").addEventListener("click", () => { logoTaps++; clearTimeout(logoT); logoT = setTimeout(() => logoTaps = 0, 2500); if (logoTaps >= 5) { logoTaps = 0; location.hash = "#admin"; } });
+(function () { /* نمایشگر زنده: تخمین مصرف جهانی قهوه (نمایشی، بر پایه آمار سالانه) */
+  const RATE = 195, el = $("liveKg");
+  const tick = () => { const n = new Date(), sec = n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds() + n.getMilliseconds() / 1000; el.textContent = fa(Math.round(sec * RATE + Math.sin(sec / 7) * 380 + Math.sin(sec / 2.7) * 120)); };
+  tick(); setInterval(tick, 700);
+})();
+
 window.addEventListener("hashchange", render);
 
 (async function boot() {
@@ -720,7 +950,7 @@ window.addEventListener("hashchange", render);
     b.appendChild(e);
   }
   const sp = $("splash");
-  if (sessionStorage.getItem("alper_seen")) { sp.classList.add("gone"); return; }
+  if (sessionStorage.getItem("alper_seen")) { sp.style.display = "none"; return; }
   sp.querySelector(".sp-c").innerHTML = document.querySelector(".hero .cup").outerHTML;
   const close = () => { sp.classList.add("gone"); try { sessionStorage.setItem("alper_seen", "1"); } catch (e) {} };
   sp.onclick = close; setTimeout(close, 2600);
