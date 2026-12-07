@@ -196,6 +196,12 @@ footer .ct a{color:var(--cream)}.ft-l{display:flex;gap:1rem;justify-content:cent
 @keyframes livePulse{70%{box-shadow:0 0 0 10px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
 .ad-item select{width:100%;padding:.5rem;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit}
 @media(max-width:560px){.route .flag{width:40px;height:27px}}
+
+.shop-tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0;padding:.8rem;background:#fff;border:1px solid var(--line);border-radius:12px}
+.shop-tools input,.shop-tools select{flex:1 1 180px;min-width:0;padding:.65rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.variant-box{display:grid;gap:.4rem;margin:1rem 0;padding:.8rem;background:#fffaf2;border:1px solid var(--line);border-radius:10px}.variant-box select{padding:.6rem;border:1px solid var(--line);border-radius:8px;font:inherit}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin:1rem 0}.lab-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}.lab-card h3{color:var(--cu)}.lab-card p{color:var(--mut);margin:.3rem 0 0}
+@media(max-width:600px){.shop-tools input,.shop-tools select{flex-basis:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.pic{height:140px}}
 </style>
 </head>
 <body>
@@ -236,7 +242,7 @@ footer .ct a{color:var(--cream)}.ft-l{display:flex;gap:1rem;justify-content:cent
 </div>
 </div>
 
-<main id="view"></main>
+<main id="view"></main><div id="toast" role="status" aria-live="polite"></div>
 
 <footer><div class="en-s" style="font-size:1.1rem;letter-spacing:.3em;color:var(--cu2)">ALPAR COFFEE</div><div id="ftContact"></div><div>© الپر کافی · <a id="waLink" href="#" style="color:var(--cu2)">گفتگو در واتساپ</a></div></footer>
 
@@ -347,7 +353,7 @@ function prodPage(id) {
       <div class="tag">${esc([sub ? sub.name : "", b ? b.name : "", p.w || ""].filter(Boolean).join(" · "))}</div>
       <div class="price" style="font-size:1.5rem;margin:.6rem 0">${priceHtml(p)}</div>
       <p>${br(p.desc)}</p>${feats.length ? `<ul>${feats.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
-      ${p.stock ? `<button class="btn" data-add="${p.id}">🛒 افزودن به سبد</button>` : `<b>ناموجود</b>`}</div></div>`;
+      ${p.stock ? `<div class="variant-box"><label>نوع آسیاب</label><select id="grindChoice" data-grind-for="${p.id}"><option>دانه کامل</option><option>آسیاب اسپرسو</option><option>آسیاب موکاپات</option><option>آسیاب فرنچ‌پرس</option><option>آسیاب قهوه ترک</option></select></div><button class="btn" data-add="${p.id}">🛒 افزودن به سبد</button>` : `<b>ناموجود</b>`}</div></div>`;
 }
 
 /* ---------- پنل مدیریت ---------- */
@@ -485,9 +491,10 @@ async function toUrl(file) {
 
 /* ---------- سبد و مسیریابی ---------- */
 
-function setQty(id, d) {
-  const it = cart.find(i => i.id === id);
-  if (it) { it.q += d; if (it.q <= 0) cart = cart.filter(i => i.id !== id); } else if (d > 0) cart.push({ id, q: 1 });
+function setQty(id, d, grind = "دانه کامل") {
+  const it = cart.find(i => i.id === id && (i.grind || "دانه کامل") === grind);
+  if (it) { it.q += d; if (it.q <= 0) cart = cart.filter(i => !(i.id === id && (i.grind || "دانه کامل") === grind)); }
+  else if (d > 0) cart.push({ id, q: 1, grind });
   saveCart(); renderCart();
 }
 
@@ -501,9 +508,9 @@ function touch() { DIRTY = true; msg("تغییرات ذخیره‌نشده دا�
 document.addEventListener("click", async e => {
   const t = e.target.closest("button,a,img,[data-add]") || e.target, d = t.dataset || {};
   if (d.c) return;
-  if (d.add) { setQty(d.add, 1); t.textContent = "✓ اضافه شد"; setTimeout(() => t.textContent = t.classList.contains("btn") ? "🛒 افزودن به سبد" : "افزودن", 900); return; }
-  if (d.p) return setQty(d.p, 1);
-  if (d.m) return setQty(d.m, -1);
+  if (d.add) { const sel=$("grindChoice"), grind=sel && sel.dataset.grindFor===d.add ? sel.value : "دانه کامل"; setQty(d.add,1,grind); t.textContent="✓ اضافه شد"; setTimeout(()=>t.textContent="🛒 افزودن به سبد",900); return; }
+  if (d.p) return setQty(d.p,1,d.grind||"دانه کامل");
+  if (d.m) return setQty(d.m,-1,d.grind||"دانه کامل");
   if (d.thumb !== undefined && $("mainImg")) { $("mainImg").src = t.src; return; }
   const a = d.act; if (!a) return;
   if (a === "login") {
@@ -688,7 +695,7 @@ const instaCard = () => DATA.settings.instagram ? `<a class="insta rv" href="htt
 function renderFooter() { $("ftContact").innerHTML = contactHtml() + `<div class="ft-l"><a href="#faq">سوالات متداول</a><a href="#request">درخواست کالا</a><a href="#reviews">نظرات</a><a href="#about">درباره ما</a></div>`; }
 function renderMenu() {
   $("menuList").innerHTML = `<a href="#home">🏠 خانه</a><a href="#shop">🔥 فروش ویژه</a>` + DATA.categories.map(c => `<div class="mi-c"><a href="#cat/${c.id}">${esc(c.icon || "")} ${esc(c.name)}</a>${DATA.subcategories.filter(s => s.cat === c.id).map(s => `<a class="sub" href="#cat/${c.id}/${s.id}">${esc(s.name)}</a>`).join("")}</div>`).join("") +
-    `<a href="#request">📦 درخواست کالا</a><a href="#reviews">⭐ نظرات مشتریان</a><a href="#faq">❓ سوالات متداول</a><a href="#about">ℹ️ درباره ما</a>` +
+    `<a href="#request">📦 درخواست کالا</a><a href="#lab">☕ راهنمای قهوه (Coffee Lab)</a><a href="#track">🔎 پیگیری سفارش</a><a href="#reviews">⭐ نظرات مشتریان</a><a href="#faq">❓ سوالات متداول</a><a href="#about">ℹ️ درباره ما</a>` +
     (DATA.settings.instagram ? `<a href="https://instagram.com/${esc(DATA.settings.instagram)}" target="_blank" rel="noopener">📸 اینستاگرام</a>` : "");
 }
 const rvCard = r => `<div class="rv-card"><div class="stars">${stars(r.stars)}</div><p>${br(r.text)}</p><small>${esc(r.name)} · ${esc(r.date || "")}</small></div>`;
@@ -700,7 +707,7 @@ function reviewsStrip() {
 }
 function homePage() {
   const hot = DATA.products.filter(p => p.hot), s = DATA.settings;
-  const topButtons = `<div class="top-nav-cats">${DATA.categories.map(c => `<a class="top-cat-btn" href="#cat/${c.id}"><span>${esc(c.icon || "☕")}</span><span>${esc(c.name)}</span></a>`).join("")}</div>`;
+  const topButtons = `<div class="shop-tools"><input id="productSearch" type="search" placeholder="جستجوی محصول یا برند…"><select id="homeSort"><option value="default">مرتب‌سازی پیش‌فرض</option><option value="cheap">ارزان‌ترین</option><option value="expensive">گران‌ترین</option><option value="discount">بیشترین تخفیف</option></select><a class="add" href="#track">پیگیری سفارش</a></div><div id="searchResults" hidden></div><div class="top-nav-cats">${DATA.categories.map(c => `<a class="top-cat-btn" href="#cat/${c.id}"><span>${esc(c.icon || "☕")}</span><span>${esc(c.name)}</span></a>`).join("")}</div>`;
   const flash = `<section class="hot-ribbon-wrap rv" id="flashSection"><div class="hot-ribbon-top"><div class="hot-ribbon-title"><span>🔥</span><span>${esc(s.flashTitle || "")}</span></div><span class="hot-ribbon-pill">${esc(s.flashBadge || "")}</span></div>
     ${hot.length ? `<div class="grid">${hot.map(pCard).join("")}</div>` : `<p style="margin:0;color:#ffe4e6">در حال حاضر محصولی در فروش ویژه نیست.</p>`}</section>`;
   const guar = `<section class="guaranty-box rv"><h2>${esc(s.coffeeInfoTitle)}</h2><p class="guaranty-lead">${br(s.coffeeInfoLead)}</p><div class="guaranty-grid">
@@ -708,7 +715,8 @@ function homePage() {
     <div class="g-item"><b>🧾 ${esc(s.guaranty3Title)}</b><span>${br(s.guaranty3Desc)}</span></div><div class="g-item"><b>🛡️ مراقبت ۲۴ ساعته</b><span>${br(s.care24)}</span></div>
     <div class="g-item"><b>↩️ بازگشت هزینه تا ۴۸ ساعت</b><span>${br(s.return48)}</span></div></div></section>`;
   const req = `<a class="req-cta rv" href="#request"><span>📦</span><div><b>کالایی که می‌خواهید در سایت نیست؟</b><small>لینک یا توضیحات را بفرستید؛ ما می‌خریم و می‌فرستیم.</small></div><i>درخواست کالا ←</i></a>`;
-  return topButtons + flash + req + guar + reviewsStrip() + instaCard();
+  const lab=`<section class="rv" style="margin:2rem 0"><h2>☕ ALPAR Coffee Lab</h2><div class="lab-grid"><article class="lab-card"><h3>اسپرسو</h3><p>آسیاب ریز و یکنواخت و کنترل زمان عصاره‌گیری به تهیه فنجانی متعادل کمک می‌کند.</p></article><article class="lab-card"><h3>موکاپات</h3><p>آسیاب متوسط رو به ریز؛ سبد را بدون فشردن پر کنید و حرارت را ملایم نگه دارید.</p></article><article class="lab-card"><h3>فرنچ‌پرس</h3><p>آسیاب درشت، چند دقیقه زمان دم‌آوری و پایین بردن آرام پیستون.</p></article><article class="lab-card"><h3>نگهداری</h3><p>قهوه را در ظرف دربسته و دور از نور، گرما و رطوبت نگه دارید.</p></article></div><a class="add" href="#lab">راهنمای بیشتر</a></section>`;
+  return topButtons + flash + req + guar + lab + reviewsStrip() + instaCard();
 }
 function catPage(id) {
   const c = catById(id);
@@ -718,11 +726,12 @@ function catPage(id) {
   const chip = (k, v, label, on) => `<button type="button" class="chip ${on ? "on" : ""}" data-${k}="${v}">${label}</button>`;
   const subRow = subs.length ? `<div class="chips"><b>نوع:</b>${chip("fsub", "", "همه", !FILT.sub)}${subs.map(s => chip("fsub", s.id, esc((s.icon || "") + " " + s.name), FILT.sub === s.id)).join("")}</div>` : "";
   const brandRow = bs.length ? `<div class="chips"><b>برند مورد نظر را انتخاب کنید:</b>${chip("fbrand", "", "همه برندها", !FILT.brand)}${bs.map(b => chip("fbrand", b.id, esc(b.name), FILT.brand === b.id)).join("")}</div>` : "";
-  const main = `<div class="crumb"><a href="#home">خانه</a> / ${esc(c.name)}</div><h2>${esc(c.icon || "")} ${esc(c.name)}</h2>${subRow}${brandRow}
-    <div class="muted-count">${fa(list.length)} محصول</div>${grid(list)}`;
+  const main = `<div class="crumb"><a href="#home">خانه</a> / ${esc(c.name)}</div><h2>${esc(c.icon || "")} ${esc(c.name)}</h2>${subRow}${brandRow}<div class="shop-tools"><input id="catSearch" placeholder="جستجو در این دسته…"><select id="catSort"><option value="default">مرتب‌سازی پیش‌فرض</option><option value="cheap">ارزان‌ترین</option><option value="expensive">گران‌ترین</option><option value="discount">بیشترین تخفیف</option></select></div><div class="muted-count" id="catCount">${fa(list.length)} محصول</div><div id="catProducts">${grid(list)}</div>`;
   if (c.hasSidebar) return `<div class="cat-layout has-sidebar"><div>${main}</div><aside class="side-box"><h3>${esc(c.sidebarTitle || "")}</h3><p>${br(c.sidebarText || "")}</p></aside></div>`;
   return `<div class="cat-layout"><div>${main}</div></div>`;
 }
+function labPage(){return `<div class="crumb"><a href="#home">خانه</a> / Coffee Lab</div><h2>ALPAR Coffee Lab</h2><div class="lab-grid"><article class="lab-card"><h3>اسپرسو</h3><p>آسیاب ریز و یکنواخت؛ زمان عصاره‌گیری را با دستگاه و دانه تنظیم کنید.</p></article><article class="lab-card"><h3>موکاپات</h3><p>آسیاب متوسط رو به ریز، آب تا زیر سوپاپ و بدون فشردن قهوه در سبد.</p></article><article class="lab-card"><h3>فرنچ‌پرس</h3><p>آسیاب درشت و پایین بردن آرام پیستون پس از دم‌آوری.</p></article><article class="lab-card"><h3>قهوه ترک</h3><p>پودر بسیار ریز؛ قهوه و آب سرد را مخلوط و آرام گرم کنید.</p></article><article class="lab-card"><h3>نگهداری</h3><p>ظرف دربسته، دور از نور، گرما و رطوبت.</p></article></div>`}
+function trackPage(){return `<div class="crumb"><a href="#home">خانه</a> / پیگیری سفارش</div><h2>پیگیری سفارش</h2><div class="card co-form"><p>تا پیش از اتصال Supabase، جستجوی سفارش فقط در همین مرورگر امکان‌پذیر است.</p><label>شماره سفارش</label><input id="trackNo" dir="ltr"><label>شماره تماس</label><input id="trackPhone" dir="ltr"><button class="btn" data-act="trackorder">جستجو</button><div id="trackResult"></div></div>`}
 function faqPage() {
   return `<div class="crumb"><a href="#home">خانه</a> / سوالات متداول</div><h2>سوالات متداول</h2>
     ${DATA.faq.map(f => `<details class="faq-item"><summary>${esc(f.q)}</summary><p>${br(f.a)}</p></details>`).join("")}
@@ -766,7 +775,7 @@ const cartCalc = () => {
 };
 function sumHtml() {
   const c = cartCalc();
-  return `${cart.map(i => { const p = prodById(i.id); return p ? `<div class="sum-r"><span>${esc(p.name)} × ${fa(i.q)}</span><b>${money(p.price * i.q)}</b></div>` : ""; }).join("")}
+  return `${cart.map(i => { const p = prodById(i.id); return p ? `<div class="sum-r"><span>${esc(p.name)} · ${esc(i.grind||"دانه کامل")} × ${fa(i.q)}</span><b>${money(p.price * i.q)}</b></div>` : ""; }).join("")}
     <div class="sum-r"><span>جمع کالاها</span><b>${money(c.sub)}</b></div>${c.disc ? `<div class="sum-r" style="color:#1f9d55"><span>تخفیف (${esc(COUPON.code)})</span><b>− ${money(c.disc)}</b></div>` : ""}
     <div class="sum-r tot"><span>مبلغ قابل پرداخت</span><b>${money(c.total)}</b></div>`;
 }
@@ -789,8 +798,9 @@ function renderCart() {
   $("cnt").textContent = fa(cart.reduce((s, i) => s + i.q, 0));
   $("cartBody").innerHTML = cart.length ? cart.map(i => {
     const p = prodById(i.id); if (!p) return "";
-    return `<div class="it"><div style="flex:1"><b>${esc(p.name)}</b><br><small>${money(p.price)} × ${fa(i.q)} = ${money(p.price * i.q)}</small></div>
-      <div class="q"><button data-m="${p.id}">−</button><span>${fa(i.q)}</span><button data-p="${p.id}">+</button></div><button class="x" data-rm="${p.id}" title="حذف">🗑</button></div>`;
+    const grind=i.grind||"دانه کامل";
+    return `<div class="it"><div style="flex:1"><b>${esc(p.name)}</b><br><small>${esc(grind)} · ${money(p.price)} × ${fa(i.q)} = ${money(p.price*i.q)}</small></div>
+      <div class="q"><button data-m="${p.id}" data-grind="${esc(grind)}">−</button><span>${fa(i.q)}</span><button data-p="${p.id}" data-grind="${esc(grind)}">+</button></div><button class="x" data-rm="${p.id}" data-grind="${esc(grind)}" title="حذف">🗑</button></div>`;
   }).join("") : "<p>سبد خرید خالی است.</p>";
   $("total").textContent = money(cartCalc().sub).replace(/&[a-z]+;/g, "");
   const nb = $("nextBtn"); if (nb) nb.disabled = !cart.length;
@@ -803,7 +813,7 @@ function render() {
   if (r === "cat") FILT = { sub: parts[2] || "", brand: "" };
   const home = !h || h === "home" || h === "shop";
   $("homeTop").style.display = home ? "" : "none"; closePanels();
-  const pages = { cat: () => catPage(id), brand: () => brandPage(id), p: () => prodPage(id), admin: adminPage, checkout: checkoutPage, request: requestPage, faq: faqPage, about: aboutPage, reviews: reviewsPage };
+  const pages = { cat: () => catPage(id), brand: () => brandPage(id), p: () => prodPage(id), admin: adminPage, checkout: checkoutPage, request: requestPage, faq: faqPage, about: aboutPage, reviews: reviewsPage, track: trackPage, lab: labPage };
   $("view").innerHTML = (pages[r] || homePage)();
   renderCart(); renderMenu(); renderFooter(); watch(); if (r === "admin") fillRecs();
   if (h === "shop" && $("flashSection")) $("flashSection").scrollIntoView({ behavior: "smooth" }); else window.scrollTo(0, 0);
@@ -811,6 +821,7 @@ function render() {
 function rerenderAdmin() { const y = window.scrollY; $("view").innerHTML = adminPage(); window.scrollTo(0, y); fillRecs(); }
 
 /* ---------- پنل: سفارش‌ها، مشتریان، درخواست‌ها، نظرات، کد تخفیف، سوالات ---------- */
+function exportCSV(rows,name){const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 const ST = [["new", "جدید"], ["proc", "در حال پردازش"], ["sent", "ارسال شد"], ["done", "تحویل شد"], ["cancel", "لغو"]];
 function adminExtra() {
   if (ATAB === "coupons") return `<button class="btn" data-act="newcp" style="margin-bottom:.7rem">+ کد تخفیف جدید</button>` + DATA.coupons.map(c => `<div class="ad-item"><label>کد</label><input data-ent="coupons" data-id="${c.id}" data-f="code" dir="ltr" value="${esc(c.code)}">
@@ -831,7 +842,7 @@ async function fillRecs() {
   const del = r => `<button class="add" style="background:#b03a2e" data-act="delrec" data-id="${r.id}">حذف</button>`;
   if (ATAB === "orders") {
     const ok = RECS.filter(r => r.data.status !== "cancel"), rev = ok.reduce((s, r) => s + (r.data.total || 0), 0);
-    box.innerHTML = `<div class="note-b">تعداد سفارش‌ها: <b>${fa(RECS.length)}</b> · مجموع فروش (بدون لغوشده‌ها): <b>${money(rev)}</b></div>` + (RECS.map(r => { const o = r.data;
+    box.innerHTML = `<button class="add" data-act="exportorders">خروجی CSV سفارش‌ها</button><div class="note-b">تعداد سفارش‌ها: <b>${fa(RECS.length)}</b> · مجموع فروش (بدون لغوشده‌ها): <b>${money(rev)}</b></div>` + (RECS.map(r => { const o = r.data;
       return `<details class="ad-item"><summary><b>${esc(o.name)}</b> — ${money(o.total || 0)} · ${esc(new Date(r.created).toLocaleDateString("fa-IR"))}</summary>
         <p>📞 <a href="${telHref(o.phone)}" dir="ltr">${esc(o.phone)}</a> ${o.email ? " · ✉️ " + esc(o.email) : ""}<br>📍 ${esc(o.city)} — ${esc(o.address)}${o.note ? "<br>📝 " + esc(o.note) : ""}</p>
         <ul>${(o.items || []).map(i => `<li>${esc(i.name)} × ${fa(i.q)} = ${money(i.price * i.q)}</li>`).join("")}</ul>
@@ -839,7 +850,7 @@ async function fillRecs() {
   } else if (ATAB === "customers") {
     const m = {}; RECS.forEach(r => { const o = r.data, k = o.phone; (m[k] = m[k] || { name: o.name, phone: k, city: o.city, n: 0, sum: 0, last: r.created }).n++; if (o.status !== "cancel") m[k].sum += o.total || 0; });
     const arr = Object.values(m).sort((a, b) => b.sum - a.sum);
-    box.innerHTML = `<div class="note-b">تعداد مشتریان: <b>${fa(arr.length)}</b> · برای حذف مشتری، تمام سفارش‌های ثبت‌شده با شماره تماس او حذف می‌شود.</div>` + (arr.map(c => `<div class="ad-item"><b>${esc(c.name)}</b> — ${esc(c.city || "")}<br>📞 <a href="${telHref(c.phone)}" dir="ltr">${esc(c.phone)}</a><br>${fa(c.n)} سفارش · مجموع خرید ${money(c.sum)}<div style="margin-top:.55rem"><button class="add" style="background:#b03a2e" data-act="delcustomer" data-phone="${esc(c.phone)}">حذف مشتری و تمام سفارش‌ها</button></div></div>`).join("") || "<p>هنوز مشتری ثبت نشده.</p>");
+    box.innerHTML = `<button class="add" data-act="exportcustomers">خروجی CSV مشتریان</button><div class="note-b">تعداد مشتریان: <b>${fa(arr.length)}</b> · برای حذف مشتری، تمام سفارش‌های ثبت‌شده با شماره تماس او حذف می‌شود.</div>` + (arr.map(c => `<div class="ad-item"><b>${esc(c.name)}</b> — ${esc(c.city || "")}<br>📞 <a href="${telHref(c.phone)}" dir="ltr">${esc(c.phone)}</a><br>${fa(c.n)} سفارش · مجموع خرید ${money(c.sum)}<div style="margin-top:.55rem"><button class="add" style="background:#b03a2e" data-act="delcustomer" data-phone="${esc(c.phone)}">حذف مشتری و تمام سفارش‌ها</button></div></div>`).join("") || "<p>هنوز مشتری ثبت نشده.</p>");
   } else if (ATAB === "requests") {
     box.innerHTML = RECS.map(r => { const o = r.data; return `<div class="ad-item"><b>${esc(o.name)}</b> · <a href="${telHref(o.phone)}" dir="ltr">${esc(o.phone)}</a> · ${esc(new Date(r.created).toLocaleDateString("fa-IR"))}
       <p>${br(o.desc)}</p>${o.link ? `<p><a href="${esc(o.link)}" target="_blank" rel="noopener" dir="ltr">🔗 لینک کالا</a></p>` : ""}${stSel(r)} ${del(r)}</div>`; }).join("") || "<p>درخواستی ثبت نشده.</p>";
@@ -853,6 +864,9 @@ async function fillRecs() {
 
 /* ---------- عملیات ---------- */
 const NEWACT = {
+  exportorders(){exportCSV([["شماره سفارش","نام","تلفن","شهر","آدرس","مبلغ","وضعیت","تاریخ"],...RECS.map(r=>[r.data.orderNo||"",r.data.name,r.data.phone,r.data.city,r.data.address,r.data.total,(ST.find(x=>x[0]===r.data.status)||["","جدید"])[1],r.created])],"alpar-orders.csv")},
+  exportcustomers(){const m={};RECS.forEach(r=>{const o=r.data,k=String(o.phone||"");const c=m[k]||(m[k]={name:o.name,phone:k,city:o.city,n:0,sum:0});c.n++;if(o.status!=="cancel")c.sum+=Number(o.total||0)});exportCSV([["نام","تلفن","شهر","تعداد سفارش","مجموع خرید"],...Object.values(m).map(c=>[c.name,c.phone,c.city,c.n,c.sum])],"alpar-customers.csv")},
+  async trackorder(){const no=$("trackNo").value.trim().toUpperCase(),ph=$("trackPhone").value.replace(/\s+/g,"");const box=$("trackResult");box.textContent="در حال جستجو…";try{const rows=await recList("order"),hit=rows.find(r=>String(r.data.orderNo||"").toUpperCase()===no&&String(r.data.phone||"").replace(/\s+/g,"")===ph);box.innerHTML=hit?`<div class="note-b"><b>${esc(hit.data.orderNo)}</b><br>وضعیت: ${esc((ST.find(x=>x[0]===hit.data.status)||["","ثبت‌شده"])[1])}<br>مبلغ: ${money(hit.data.total)}</div>`:`<p>سفارشی با این شماره و تلفن پیدا نشد.</p>`}catch(e){box.textContent="خطا در دریافت سفارش؛ اتصال پایگاه داده را بررسی کنید."}},
   gocheckout() { if (!cart.length) return; closePanels(); location.hash = "#checkout"; },
   applycode() {
     const code = ($("coCode").value || "").trim().toUpperCase(), c = DATA.coupons.find(x => x.active && String(x.code).toUpperCase() === code);
@@ -862,12 +876,13 @@ const NEWACT = {
   async placeorder() {
     const g = id => ($(id).value || "").trim(), name = g("coName"), phone = g("coPhone"), city = g("coCity"), addr = g("coAddr");
     if (!name || !phone || !city || !addr) { $("coMsg").textContent = "لطفاً نام، شماره تماس، شهر و آدرس را وارد کنید."; return; }
-    const c = cartCalc(), items = cart.map(i => { const p = prodById(i.id); return p ? { id: p.id, name: p.name, price: p.price, q: i.q } : null; }).filter(Boolean);
-    const o = { name, phone, city, address: addr, email: g("coEmail"), note: g("coNote"), items, sub: c.sub, disc: c.disc, code: COUPON ? COUPON.code : "", total: c.total, status: "new" };
+    const c = cartCalc(), items = cart.map(i => { const p = prodById(i.id); return p ? { id:p.id,name:p.name,price:p.price,q:i.q,grind:i.grind||"دانه کامل" } : null; }).filter(Boolean);
+    const orderNo="ALP-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+    const o = { orderNo, name, phone, city, address: addr, email: g("coEmail"), note: g("coNote"), items, sub: c.sub, disc: c.disc, code: COUPON ? COUPON.code : "", total: c.total, status: "new" };
     const btn = document.querySelector('[data-act="placeorder"]'); btn.disabled = true; btn.textContent = "در حال ثبت…";
     try { await withTimeout(recAdd("order", o), 3500); } catch (e) { console.warn("order save failed", e); }
-    const lines = items.map(i => `• ${i.name} × ${fa(i.q)} = ${fa(i.price * i.q)} ${DATA.settings.unit}`);
-    const m = `سلام، سفارش از سایت الپر کافی (ALPAR COFFEE):\n\n${lines.join("\n")}\n\nجمع کالاها: ${fa(c.sub)} ${DATA.settings.unit}${c.disc ? `\nتخفیف (${COUPON.code}): ${fa(c.disc)}` : ""}\nمبلغ قابل پرداخت: ${fa(c.total)} ${DATA.settings.unit}\n\nنام: ${name}\nتلفن: ${phone}\nشهر: ${city}\nآدرس: ${addr}${o.email ? "\nایمیل: " + o.email : ""}${o.note ? "\nتوضیحات: " + o.note : ""}`;
+    const lines = items.map(i => `• ${i.name} (${i.grind}) × ${fa(i.q)} = ${fa(i.price * i.q)} ${DATA.settings.unit}`);
+    const m = `سلام، سفارش از سایت الپر کافی (ALPAR COFFEE):\nشماره سفارش: ${orderNo}\n\n${lines.join("\n")}\n\nجمع کالاها: ${fa(c.sub)} ${DATA.settings.unit}${c.disc ? `\nتخفیف (${COUPON.code}): ${fa(c.disc)}` : ""}\nمبلغ قابل پرداخت: ${fa(c.total)} ${DATA.settings.unit}\n\nنام: ${name}\nتلفن: ${phone}\nشهر: ${city}\nآدرس: ${addr}${o.email ? "\nایمیل: " + o.email : ""}${o.note ? "\nتوضیحات: " + o.note : ""}`;
     cart = []; COUPON = null; saveCart(); waOpen(m);
   },
   async sendreq() {
@@ -916,7 +931,7 @@ document.addEventListener("click", e => {
   const t = e.target;
   const fs = t.closest("[data-fsub]"), fb = t.closest("[data-fbrand]"), rm = t.closest("[data-rm]"), st = t.closest("[data-star]");
   if (fs || fb) { if (fs) FILT.sub = fs.dataset.fsub; if (fb) FILT.brand = fb.dataset.fbrand; const id = location.hash.slice(1).split("/")[1]; $("view").innerHTML = catPage(id); watch(); }
-  if (rm) { cart = cart.filter(i => i.id !== rm.dataset.rm); saveCart(); renderCart(); if (location.hash === "#checkout") render(); }
+  if (rm) { cart = cart.filter(i => !(i.id===rm.dataset.rm && (i.grind||"دانه کامل")===(rm.dataset.grind||"دانه کامل"))); saveCart(); renderCart(); if(location.hash==="#checkout")render(); }
   if (st) { REV.stars = Number(st.dataset.star); document.querySelectorAll("#starPick button").forEach(b => b.classList.toggle("on", Number(b.dataset.star) <= REV.stars)); }
   if (t.closest("#menuBtn")) { $("menuDrawer").classList.add("open"); $("shade").classList.add("open"); }
   if (t.closest("#closeMenu") || t.closest("#menuDrawer a")) closePanels();
@@ -958,3 +973,6 @@ window.addEventListener("hashchange", render);
 </script>
 </body>
 </html>
+
+document.addEventListener("input",e=>{if(e.target.id==="productSearch"){const q=e.target.value.trim().toLocaleLowerCase("fa"),box=$("searchResults");const a=DATA.products.filter(p=>[p.name,p.desc,(brandById(p.brand)||{}).name,(catById(p.cat)||{}).name].join(" ").toLocaleLowerCase("fa").includes(q));box.hidden=!q;box.innerHTML=q?grid(a):"";watch()}if(e.target.id==="catSearch"){const q=e.target.value.trim().toLocaleLowerCase("fa"),id=location.hash.split("/")[1];let a=DATA.products.filter(p=>p.cat===id&&(!FILT.sub||p.sub===FILT.sub)&&(!FILT.brand||p.brand===FILT.brand));a=a.filter(p=>[p.name,p.desc,(brandById(p.brand)||{}).name].join(" ").toLocaleLowerCase("fa").includes(q));$("catProducts").innerHTML=grid(a);$("catCount").textContent=fa(a.length)+" محصول";watch()}});
+document.addEventListener("change",e=>{if(!["homeSort","catSort"].includes(e.target.id))return;const home=e.target.id==="homeSort",q=((home?$("productSearch"):$("catSearch"))?.value||"").trim().toLocaleLowerCase("fa"),id=location.hash.split("/")[1];let a=DATA.products.filter(p=>home?(!q||[p.name,p.desc,(brandById(p.brand)||{}).name,(catById(p.cat)||{}).name].join(" ").toLocaleLowerCase("fa").includes(q)):p.cat===id&&(!FILT.sub||p.sub===FILT.sub)&&(!FILT.brand||p.brand===FILT.brand)&&[p.name,p.desc,(brandById(p.brand)||{}).name].join(" ").toLocaleLowerCase("fa").includes(q));if(e.target.value==="cheap")a.sort((x,y)=>x.price-y.price);if(e.target.value==="expensive")a.sort((x,y)=>y.price-x.price);if(e.target.value==="discount")a.sort((x,y)=>calcDiscount(y)-calcDiscount(x));const box=$(home?"searchResults":"catProducts");box.hidden=home&&!q;box.innerHTML=grid(a);watch()});
